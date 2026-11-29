@@ -12,7 +12,7 @@ from backend.processors.text_ingestion import TextIngestionService
 from backend.schemas import C3Input
 
 
-class DummyEmbeddingModel:
+class DummyEmbeddingModel: 
     def __init__(self):
         self.calls = []
 
