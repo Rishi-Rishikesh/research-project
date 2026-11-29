@@ -5,7 +5,7 @@ from typing import Any, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Modality = Literal["text", "image", "video", "audio", "meme"]
-InputSource = Literal["dataset", "url", "c1_c2"]
+InputSource = Literal["dataset", "url", "c1_c2", "user_submission"]
 ConversationStatus = Literal["active", "closed"]
 ChatRole = Literal["user", "assistant"]
 GenerationStatus = Literal[

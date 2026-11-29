@@ -97,6 +97,29 @@ class ChatTurnModel(Base):
     conversation: Mapped[ConversationModel] = relationship(back_populates="turns")
 
 
+class UserFeedbackModel(Base):
+    """User rating and optional context references for API feedback."""
+
+    __tablename__ = "user_feedback"
+    __table_args__ = (
+        CheckConstraint("rating BETWEEN 1 AND 5", name="ck_user_feedback_rating"),
+    )
+
+    feedback_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    rating: Mapped[int] = mapped_column(Integer, nullable=False)
+    comment: Mapped[str | None] = mapped_column(Text)
+    content_id: Mapped[str | None] = mapped_column(String(256), index=True)
+    conversation_id: Mapped[str | None] = mapped_column(
+        ForeignKey("conversations.conversation_id", ondelete="SET NULL"), index=True
+    )
+    assistant_turn_id: Mapped[str | None] = mapped_column(
+        ForeignKey("chat_turns.turn_id", ondelete="SET NULL"), index=True
+    )
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now()
+    )
+
+
 class ContentRecord(Base):
     __tablename__ = "content_records"
     content_id: Mapped[str] = mapped_column(String(256), primary_key=True)

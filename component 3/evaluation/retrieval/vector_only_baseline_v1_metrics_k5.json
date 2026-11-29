@@ -1,0 +1,47 @@
+{
+  "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+  "benchmark_version": "v1",
+  "k": 5,
+  "relevance_policy": {
+    "precision_recall_mrr": "scores 1 and 2 are relevant",
+    "ndcg_gain": "2^relevance_score - 1"
+  },
+  "per_query": {
+    "lk-v1-001": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    "lk-v1-002": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    "lk-v1-003": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    "lk-v1-004": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0
+    },
+    "lk-v1-005": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.7967075809905066
+    }
+  },
+  "aggregate_macro_mean": {
+    "precision_at_k": 0.4,
+    "recall_at_k": 1.0,
+    "mrr_at_k": 1.0,
+    "ndcg_at_k": 0.9593415161981014
+  }
+}

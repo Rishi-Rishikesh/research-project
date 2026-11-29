@@ -1,0 +1,191 @@
+{
+  "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+  "benchmark_version": "v1",
+  "retrieval_mode": "vector similarity only",
+  "top_k": 5,
+  "rerank": false,
+  "deduplicate": false,
+  "similarity_semantics": "cosine similarity = 1 - cosine_distance; similarity is not a probability",
+  "rankings": {
+    "lk-v1-001": {
+      "query_text": "According to Sri Lanka Tourism, where is Sigiriya located, approximately how high is its rock, and in what year was it designated a World Heritage Site?",
+      "latency_ms": 16189.244800014421,
+      "results": [
+        {
+          "rank": 1,
+          "evidence_id": "ev-sigiriya-tourism",
+          "similarity": 0.8383435953157102,
+          "cosine_distance": 0.16165640468428977
+        },
+        {
+          "rank": 2,
+          "evidence_id": "ev-sigiriya-cp",
+          "similarity": 0.7749960191549088,
+          "cosine_distance": 0.2250039808450912
+        },
+        {
+          "rank": 3,
+          "evidence_id": "ev-climate-plan",
+          "similarity": 0.48922242256336346,
+          "cosine_distance": 0.5107775774366365
+        },
+        {
+          "rank": 4,
+          "evidence_id": "ev-nasa-ch3",
+          "similarity": 0.4107693854203639,
+          "cosine_distance": 0.5892306145796361
+        },
+        {
+          "rank": 5,
+          "evidence_id": "ev-isro-ch3",
+          "similarity": 0.36914157547281423,
+          "cosine_distance": 0.6308584245271858
+        }
+      ]
+    },
+    "lk-v1-002": {
+      "query_text": "During which months does the southwest monsoon season occur in Sri Lanka, and which period is known as the northeast monsoon?",
+      "latency_ms": 95.07009998196736,
+      "results": [
+        {
+          "rank": 1,
+          "evidence_id": "ev-climate-plan",
+          "similarity": 0.7493822947328629,
+          "cosine_distance": 0.2506177052671371
+        },
+        {
+          "rank": 2,
+          "evidence_id": "ev-monsoon-dcs",
+          "similarity": 0.6646993558198432,
+          "cosine_distance": 0.3353006441801568
+        },
+        {
+          "rank": 3,
+          "evidence_id": "ev-sigiriya-tourism",
+          "similarity": 0.545927389087459,
+          "cosine_distance": 0.45407261091254103
+        },
+        {
+          "rank": 4,
+          "evidence_id": "ev-sigiriya-cp",
+          "similarity": 0.46271257213614847,
+          "cosine_distance": 0.5372874278638515
+        },
+        {
+          "rank": 5,
+          "evidence_id": "ev-nasa-ch3",
+          "similarity": 0.44678760906421,
+          "cosine_distance": 0.55321239093579
+        }
+      ]
+    },
+    "lk-v1-003": {
+      "query_text": "According to the Central Bank of Sri Lanka, how much did the country's real GDP contract in 2022, and what major difficulties affected economic activity?",
+      "latency_ms": 75.7733000209555,
+      "results": [
+        {
+          "rank": 1,
+          "evidence_id": "ev-cbsl-economy",
+          "similarity": 0.7392503178566517,
+          "cosine_distance": 0.26074968214334826
+        },
+        {
+          "rank": 2,
+          "evidence_id": "ev-cbsl-recovery",
+          "similarity": 0.6511686652202221,
+          "cosine_distance": 0.3488313347797779
+        },
+        {
+          "rank": 3,
+          "evidence_id": "ev-climate-plan",
+          "similarity": 0.5308705251890117,
+          "cosine_distance": 0.4691294748109883
+        },
+        {
+          "rank": 4,
+          "evidence_id": "ev-sigiriya-tourism",
+          "similarity": 0.4938143495431939,
+          "cosine_distance": 0.5061856504568061
+        },
+        {
+          "rank": 5,
+          "evidence_id": "ev-sigiriya-cp",
+          "similarity": 0.4656315764408372,
+          "cosine_distance": 0.5343684235591628
+        }
+      ]
+    },
+    "lk-v1-004": {
+      "query_text": "When did India's Chandrayaan-3 mission land on the Moon, and what part of the Moon did it target?",
+      "latency_ms": 140.5432000174187,
+      "results": [
+        {
+          "rank": 1,
+          "evidence_id": "ev-nasa-ch3",
+          "similarity": 0.8389895654326951,
+          "cosine_distance": 0.1610104345673049
+        },
+        {
+          "rank": 2,
+          "evidence_id": "ev-isro-ch3",
+          "similarity": 0.7395796645439284,
+          "cosine_distance": 0.26042033545607157
+        },
+        {
+          "rank": 3,
+          "evidence_id": "ev-climate-plan",
+          "similarity": 0.4434776373532251,
+          "cosine_distance": 0.5565223626467749
+        },
+        {
+          "rank": 4,
+          "evidence_id": "ev-sigiriya-cp",
+          "similarity": 0.4200798368358807,
+          "cosine_distance": 0.5799201631641193
+        },
+        {
+          "rank": 5,
+          "evidence_id": "ev-monsoon-dcs",
+          "similarity": 0.41181011059163675,
+          "cosine_distance": 0.5881898894083633
+        }
+      ]
+    },
+    "lk-v1-005": {
+      "query_text": "What are the four rainfall seasons identified by Sri Lanka's Department of Census and Statistics, and when does each occur?",
+      "latency_ms": 77.57910003419966,
+      "results": [
+        {
+          "rank": 1,
+          "evidence_id": "ev-climate-plan",
+          "similarity": 0.8254016145824439,
+          "cosine_distance": 0.17459838541755612
+        },
+        {
+          "rank": 2,
+          "evidence_id": "ev-monsoon-dcs",
+          "similarity": 0.7390726364211669,
+          "cosine_distance": 0.26092736357883306
+        },
+        {
+          "rank": 3,
+          "evidence_id": "ev-sigiriya-tourism",
+          "similarity": 0.5333380381263482,
+          "cosine_distance": 0.46666196187365183
+        },
+        {
+          "rank": 4,
+          "evidence_id": "ev-sigiriya-cp",
+          "similarity": 0.45959344747105635,
+          "cosine_distance": 0.5404065525289437
+        },
+        {
+          "rank": 5,
+          "evidence_id": "ev-nasa-ch3",
+          "similarity": 0.4405306279659271,
+          "cosine_distance": 0.55946937203479
+        }
+      ]
+    }
+  }
+}

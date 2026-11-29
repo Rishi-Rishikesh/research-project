@@ -1,0 +1,1416 @@
+{
+  "benchmark_name": "Sri Lanka-India Retrieval Evaluation Benchmark",
+  "benchmark_version": "v1",
+  "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+  "input_verification": {
+    "csv_sha256": "3e6619b96b4d4b06399ce5a24b3984837aecd6b9ecf91256afa699b6ae9a3ed4",
+    "csv_hash_matches_manifest": true,
+    "query_count": 5,
+    "judged_pair_count": 40,
+    "evidence_ids": [
+      "ev-cbsl-economy",
+      "ev-cbsl-recovery",
+      "ev-climate-plan",
+      "ev-isro-ch3",
+      "ev-monsoon-dcs",
+      "ev-nasa-ch3",
+      "ev-sigiriya-cp",
+      "ev-sigiriya-tourism"
+    ],
+    "evidence_count": 8,
+    "embedding_count": 8,
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "embedding_dimension": 768,
+    "vectors_finite_normalized": true,
+    "m9_4_snapshot_readable": true,
+    "m9_4_metrics_readable": true
+  },
+  "baseline_reference": {
+    "snapshot_path": "evaluation/retrieval/vector_only_baseline_v1.json",
+    "snapshot_sha256": "ca6e33e7194c08e63ad4f46398e6f2f3bb551b95456ecca5022bedaa897763ea",
+    "metrics_path": "evaluation/retrieval/vector_only_baseline_v1_metrics_k5.json",
+    "metrics_sha256": "b181940509d60921e7ea0180dde86f62d240d59c6f0486d55e5d757f5574ddcf",
+    "metrics": {
+      "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+      "benchmark_version": "v1",
+      "k": 5,
+      "relevance_policy": {
+        "precision_recall_mrr": "scores 1 and 2 are relevant",
+        "ndcg_gain": "2^relevance_score - 1"
+      },
+      "per_query": {
+        "lk-v1-001": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "lk-v1-002": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "lk-v1-003": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "lk-v1-004": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 1.0
+        },
+        "lk-v1-005": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.7967075809905066
+        }
+      },
+      "aggregate_macro_mean": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.9593415161981014
+      }
+    }
+  },
+  "shared_settings": {
+    "vector_retrieval": true,
+    "candidate_top_k": 5,
+    "evaluation_k": 5,
+    "dataset_id_filter": "sri-lanka-india-retrieval-evaluation-v1",
+    "embedding_model": "BAAI/bge-base-en-v1.5",
+    "embedding_dimension": 768,
+    "reranking": "Existing BM25 scorer; applied after vector top-K; reranking_score is separate from cosine similarity.",
+    "bm25_parameters": {
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "deduplication": "Existing exact duplicate-ID/compatible normalized-text deduplicator; applied after optional reranking.",
+    "dedup_occurrence_metadata_observation": "no text records have chunk_index/chunk_id",
+    "model_initialization_ms_before_timed_calls": 9782.038000004832
+  },
+  "query_ids": [
+    "lk-v1-001",
+    "lk-v1-002",
+    "lk-v1-003",
+    "lk-v1-004",
+    "lk-v1-005"
+  ],
+  "experiments": {
+    "A": {
+      "configuration": {
+        "label": "vector_only",
+        "rerank": false,
+        "deduplicate": false,
+        "vector_retrieval": true,
+        "top_k": 5,
+        "evaluation_k": 5,
+        "dataset_id_filter": "sri-lanka-india-retrieval-evaluation-v1",
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "embedding_dimension": 768,
+        "similarity_threshold": null
+      },
+      "status": "completed",
+      "per_query": {
+        "lk-v1-001": {
+          "query_text": "According to Sri Lanka Tourism, where is Sigiriya located, approximately how high is its rock, and in what year was it designated a World Heritage Site?",
+          "latency_ms": 484.80640002526343,
+          "ranked_evidence_ids": [
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-climate-plan",
+            "ev-nasa-ch3",
+            "ev-isro-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.8383435953157102,
+              "cosine_distance": 0.16165640468428977,
+              "distance": 0.16165640468428977
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.7749960191549088,
+              "cosine_distance": 0.2250039808450912,
+              "distance": 0.2250039808450912
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.48922242256336346,
+              "cosine_distance": 0.5107775774366365,
+              "distance": 0.5107775774366365
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4107693854203639,
+              "cosine_distance": 0.5892306145796361,
+              "distance": 0.5892306145796361
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.36914157547281423,
+              "cosine_distance": 0.6308584245271858,
+              "distance": 0.6308584245271858
+            }
+          ]
+        },
+        "lk-v1-002": {
+          "query_text": "During which months does the southwest monsoon season occur in Sri Lanka, and which period is known as the northeast monsoon?",
+          "latency_ms": 71.6584000037983,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.7493822947328629,
+              "cosine_distance": 0.2506177052671371,
+              "distance": 0.2506177052671371
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.6646993558198432,
+              "cosine_distance": 0.3353006441801568,
+              "distance": 0.3353006441801568
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.545927389087459,
+              "cosine_distance": 0.45407261091254103,
+              "distance": 0.45407261091254103
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.46271257213614847,
+              "cosine_distance": 0.5372874278638515,
+              "distance": 0.5372874278638515
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.44678760906421,
+              "cosine_distance": 0.55321239093579,
+              "distance": 0.55321239093579
+            }
+          ]
+        },
+        "lk-v1-003": {
+          "query_text": "According to the Central Bank of Sri Lanka, how much did the country's real GDP contract in 2022, and what major difficulties affected economic activity?",
+          "latency_ms": 65.54300000425428,
+          "ranked_evidence_ids": [
+            "ev-cbsl-economy",
+            "ev-cbsl-recovery",
+            "ev-climate-plan",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-cbsl-economy",
+              "similarity": 0.7392503178566517,
+              "cosine_distance": 0.26074968214334826,
+              "distance": 0.26074968214334826
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-cbsl-recovery",
+              "similarity": 0.6511686652202221,
+              "cosine_distance": 0.3488313347797779,
+              "distance": 0.3488313347797779
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.5308705251890117,
+              "cosine_distance": 0.4691294748109883,
+              "distance": 0.4691294748109883
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.4938143495431939,
+              "cosine_distance": 0.5061856504568061,
+              "distance": 0.5061856504568061
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4656315764408372,
+              "cosine_distance": 0.5343684235591628,
+              "distance": 0.5343684235591628
+            }
+          ]
+        },
+        "lk-v1-004": {
+          "query_text": "When did India's Chandrayaan-3 mission land on the Moon, and what part of the Moon did it target?",
+          "latency_ms": 67.61610001558438,
+          "ranked_evidence_ids": [
+            "ev-nasa-ch3",
+            "ev-isro-ch3",
+            "ev-climate-plan",
+            "ev-sigiriya-cp",
+            "ev-monsoon-dcs"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.8389895654326951,
+              "cosine_distance": 0.1610104345673049,
+              "distance": 0.1610104345673049
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.7395796645439284,
+              "cosine_distance": 0.26042033545607157,
+              "distance": 0.26042033545607157
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.4434776373532251,
+              "cosine_distance": 0.5565223626467749,
+              "distance": 0.5565223626467749
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4200798368358807,
+              "cosine_distance": 0.5799201631641193,
+              "distance": 0.5799201631641193
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.41181011059163675,
+              "cosine_distance": 0.5881898894083633,
+              "distance": 0.5881898894083633
+            }
+          ]
+        },
+        "lk-v1-005": {
+          "query_text": "What are the four rainfall seasons identified by Sri Lanka's Department of Census and Statistics, and when does each occur?",
+          "latency_ms": 186.9159000343643,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.8254016145824439,
+              "cosine_distance": 0.17459838541755612,
+              "distance": 0.17459838541755612
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.7390726364211669,
+              "cosine_distance": 0.26092736357883306,
+              "distance": 0.26092736357883306
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.5333380381263482,
+              "cosine_distance": 0.46666196187365183,
+              "distance": 0.46666196187365183
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.45959344747105635,
+              "cosine_distance": 0.5404065525289437,
+              "distance": 0.5404065525289437
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4405306279659271,
+              "cosine_distance": 0.5594693720340729,
+              "distance": 0.5594693720340729
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "k": 5,
+        "per_query": {
+          "lk-v1-001": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-002": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-003": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-004": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-005": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          }
+        },
+        "aggregate_macro_mean": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9593415161981014
+        }
+      },
+      "latency_summary_ms": {
+        "mean": 175.30796001665294,
+        "per_query": {
+          "lk-v1-001": 484.80640002526343,
+          "lk-v1-002": 71.6584000037983,
+          "lk-v1-003": 65.54300000425428,
+          "lk-v1-004": 67.61610001558438,
+          "lk-v1-005": 186.9159000343643
+        },
+        "model_initialization_ms_excluded": 9782.038000004832
+      },
+      "macro_delta_vs_m9_4_baseline": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "ndcg_at_k": 0.0
+      }
+    },
+    "B": {
+      "configuration": {
+        "label": "vector_plus_bm25",
+        "rerank": true,
+        "deduplicate": false,
+        "vector_retrieval": true,
+        "top_k": 5,
+        "evaluation_k": 5,
+        "dataset_id_filter": "sri-lanka-india-retrieval-evaluation-v1",
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "embedding_dimension": 768,
+        "similarity_threshold": null
+      },
+      "status": "completed",
+      "per_query": {
+        "lk-v1-001": {
+          "query_text": "According to Sri Lanka Tourism, where is Sigiriya located, approximately how high is its rock, and in what year was it designated a World Heritage Site?",
+          "latency_ms": 78.4918999997899,
+          "ranked_evidence_ids": [
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-climate-plan",
+            "ev-nasa-ch3",
+            "ev-isro-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.8383435953157102,
+              "cosine_distance": 0.16165640468428977,
+              "distance": 0.16165640468428977,
+              "reranking_score": 13.45280463226018
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.7749960191549088,
+              "cosine_distance": 0.2250039808450912,
+              "distance": 0.2250039808450912,
+              "reranking_score": 12.183949287776553
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.48922242256336346,
+              "cosine_distance": 0.5107775774366365,
+              "distance": 0.5107775774366365,
+              "reranking_score": 2.6853078179083365
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4107693854203639,
+              "cosine_distance": 0.5892306145796361,
+              "distance": 0.5892306145796361,
+              "reranking_score": 0.6999289448578101
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.36914157547281423,
+              "cosine_distance": 0.6308584245271858,
+              "distance": 0.6308584245271858,
+              "reranking_score": 0.1054031513595021
+            }
+          ]
+        },
+        "lk-v1-002": {
+          "query_text": "During which months does the southwest monsoon season occur in Sri Lanka, and which period is known as the northeast monsoon?",
+          "latency_ms": 175.3566000261344,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.7493822947328629,
+              "cosine_distance": 0.2506177052671371,
+              "distance": 0.2506177052671371,
+              "reranking_score": 7.645041941322841
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.6646993558198432,
+              "cosine_distance": 0.3353006441801568,
+              "distance": 0.3353006441801568,
+              "reranking_score": 5.30292146278723
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.545927389087459,
+              "cosine_distance": 0.45407261091254103,
+              "distance": 0.45407261091254103,
+              "reranking_score": 3.649161993155324
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.46271257213614847,
+              "cosine_distance": 0.5372874278638515,
+              "distance": 0.5372874278638515,
+              "reranking_score": 3.587557974796132
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.44678760906421,
+              "cosine_distance": 0.55321239093579,
+              "distance": 0.55321239093579,
+              "reranking_score": 1.349947539654985
+            }
+          ]
+        },
+        "lk-v1-003": {
+          "query_text": "According to the Central Bank of Sri Lanka, how much did the country's real GDP contract in 2022, and what major difficulties affected economic activity?",
+          "latency_ms": 80.21130005363375,
+          "ranked_evidence_ids": [
+            "ev-cbsl-economy",
+            "ev-cbsl-recovery",
+            "ev-sigiriya-tourism",
+            "ev-climate-plan",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-cbsl-economy",
+              "similarity": 0.7392503178566517,
+              "cosine_distance": 0.26074968214334826,
+              "distance": 0.26074968214334826,
+              "reranking_score": 7.248109801969681
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-cbsl-recovery",
+              "similarity": 0.6511686652202221,
+              "cosine_distance": 0.3488313347797779,
+              "distance": 0.3488313347797779,
+              "reranking_score": 5.697410098030017
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.4938143495431939,
+              "cosine_distance": 0.5061856504568061,
+              "distance": 0.5061856504568061,
+              "reranking_score": 3.744957507340236
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.5308705251890117,
+              "cosine_distance": 0.4691294748109883,
+              "distance": 0.4691294748109883,
+              "reranking_score": 2.54235646145607
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4656315764408372,
+              "cosine_distance": 0.5343684235591628,
+              "distance": 0.5343684235591628,
+              "reranking_score": 0.7941698055870968
+            }
+          ]
+        },
+        "lk-v1-004": {
+          "query_text": "When did India's Chandrayaan-3 mission land on the Moon, and what part of the Moon did it target?",
+          "latency_ms": 67.91330000851303,
+          "ranked_evidence_ids": [
+            "ev-isro-ch3",
+            "ev-nasa-ch3",
+            "ev-climate-plan",
+            "ev-sigiriya-cp",
+            "ev-monsoon-dcs"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.7395796645439284,
+              "cosine_distance": 0.26042033545607157,
+              "distance": 0.26042033545607157,
+              "reranking_score": 7.70969254037635
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.8389895654326951,
+              "cosine_distance": 0.1610104345673049,
+              "distance": 0.1610104345673049,
+              "reranking_score": 7.022314093847288
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.4434776373532251,
+              "cosine_distance": 0.5565223626467749,
+              "distance": 0.5565223626467749,
+              "reranking_score": 1.5753194570615399
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4200798368358807,
+              "cosine_distance": 0.5799201631641193,
+              "distance": 0.5799201631641193,
+              "reranking_score": 1.0784131270284616
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.41181011059163675,
+              "cosine_distance": 0.5881898894083633,
+              "distance": 0.5881898894083633,
+              "reranking_score": 0.412197653918927
+            }
+          ]
+        },
+        "lk-v1-005": {
+          "query_text": "What are the four rainfall seasons identified by Sri Lanka's Department of Census and Statistics, and when does each occur?",
+          "latency_ms": 185.386200028006,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-nasa-ch3",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.8254016145824439,
+              "cosine_distance": 0.17459838541755612,
+              "distance": 0.17459838541755612,
+              "reranking_score": 7.36804265074682
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.7390726364211669,
+              "cosine_distance": 0.26092736357883306,
+              "distance": 0.26092736357883306,
+              "reranking_score": 3.4709748632856434
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.5333380381263482,
+              "cosine_distance": 0.46666196187365183,
+              "distance": 0.46666196187365183,
+              "reranking_score": 3.289654884149126
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4405306279659271,
+              "cosine_distance": 0.5594693720340729,
+              "distance": 0.5594693720340729,
+              "reranking_score": 0.9351340935970842
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.45959344747105635,
+              "cosine_distance": 0.5404065525289437,
+              "distance": 0.5404065525289437,
+              "reranking_score": 0.2968008267987612
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "k": 5,
+        "per_query": {
+          "lk-v1-001": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-002": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-003": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-004": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          },
+          "lk-v1-005": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          }
+        },
+        "aggregate_macro_mean": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9186830323962027
+        }
+      },
+      "latency_summary_ms": {
+        "mean": 117.47186002321541,
+        "per_query": {
+          "lk-v1-001": 78.4918999997899,
+          "lk-v1-002": 175.3566000261344,
+          "lk-v1-003": 80.21130005363375,
+          "lk-v1-004": 67.91330000851303,
+          "lk-v1-005": 185.386200028006
+        },
+        "model_initialization_ms_excluded": 9782.038000004832
+      },
+      "macro_delta_vs_m9_4_baseline": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "ndcg_at_k": -0.040658483801898626
+      }
+    },
+    "C": {
+      "configuration": {
+        "label": "vector_plus_deduplication",
+        "rerank": false,
+        "deduplicate": true,
+        "vector_retrieval": true,
+        "top_k": 5,
+        "evaluation_k": 5,
+        "dataset_id_filter": "sri-lanka-india-retrieval-evaluation-v1",
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "embedding_dimension": 768,
+        "similarity_threshold": null
+      },
+      "status": "completed",
+      "per_query": {
+        "lk-v1-001": {
+          "query_text": "According to Sri Lanka Tourism, where is Sigiriya located, approximately how high is its rock, and in what year was it designated a World Heritage Site?",
+          "latency_ms": 75.81230002688244,
+          "ranked_evidence_ids": [
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-climate-plan",
+            "ev-nasa-ch3",
+            "ev-isro-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.8383435953157102,
+              "cosine_distance": 0.16165640468428977,
+              "distance": 0.16165640468428977
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.7749960191549088,
+              "cosine_distance": 0.2250039808450912,
+              "distance": 0.2250039808450912
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.48922242256336346,
+              "cosine_distance": 0.5107775774366365,
+              "distance": 0.5107775774366365
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4107693854203639,
+              "cosine_distance": 0.5892306145796361,
+              "distance": 0.5892306145796361
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.36914157547281423,
+              "cosine_distance": 0.6308584245271858,
+              "distance": 0.6308584245271858
+            }
+          ]
+        },
+        "lk-v1-002": {
+          "query_text": "During which months does the southwest monsoon season occur in Sri Lanka, and which period is known as the northeast monsoon?",
+          "latency_ms": 193.65969998762012,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.7493822947328629,
+              "cosine_distance": 0.2506177052671371,
+              "distance": 0.2506177052671371
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.6646993558198432,
+              "cosine_distance": 0.3353006441801568,
+              "distance": 0.3353006441801568
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.545927389087459,
+              "cosine_distance": 0.45407261091254103,
+              "distance": 0.45407261091254103
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.46271257213614847,
+              "cosine_distance": 0.5372874278638515,
+              "distance": 0.5372874278638515
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.44678760906421,
+              "cosine_distance": 0.55321239093579,
+              "distance": 0.55321239093579
+            }
+          ]
+        },
+        "lk-v1-003": {
+          "query_text": "According to the Central Bank of Sri Lanka, how much did the country's real GDP contract in 2022, and what major difficulties affected economic activity?",
+          "latency_ms": 68.60800000140443,
+          "ranked_evidence_ids": [
+            "ev-cbsl-economy",
+            "ev-cbsl-recovery",
+            "ev-climate-plan",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-cbsl-economy",
+              "similarity": 0.7392503178566517,
+              "cosine_distance": 0.26074968214334826,
+              "distance": 0.26074968214334826
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-cbsl-recovery",
+              "similarity": 0.6511686652202221,
+              "cosine_distance": 0.3488313347797779,
+              "distance": 0.3488313347797779
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.5308705251890117,
+              "cosine_distance": 0.4691294748109883,
+              "distance": 0.4691294748109883
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.4938143495431939,
+              "cosine_distance": 0.5061856504568061,
+              "distance": 0.5061856504568061
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4656315764408372,
+              "cosine_distance": 0.5343684235591628,
+              "distance": 0.5343684235591628
+            }
+          ]
+        },
+        "lk-v1-004": {
+          "query_text": "When did India's Chandrayaan-3 mission land on the Moon, and what part of the Moon did it target?",
+          "latency_ms": 73.08240002021194,
+          "ranked_evidence_ids": [
+            "ev-nasa-ch3",
+            "ev-isro-ch3",
+            "ev-climate-plan",
+            "ev-sigiriya-cp",
+            "ev-monsoon-dcs"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.8389895654326951,
+              "cosine_distance": 0.1610104345673049,
+              "distance": 0.1610104345673049
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.7395796645439284,
+              "cosine_distance": 0.26042033545607157,
+              "distance": 0.26042033545607157
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.4434776373532251,
+              "cosine_distance": 0.5565223626467749,
+              "distance": 0.5565223626467749
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4200798368358807,
+              "cosine_distance": 0.5799201631641193,
+              "distance": 0.5799201631641193
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.41181011059163675,
+              "cosine_distance": 0.5881898894083633,
+              "distance": 0.5881898894083633
+            }
+          ]
+        },
+        "lk-v1-005": {
+          "query_text": "What are the four rainfall seasons identified by Sri Lanka's Department of Census and Statistics, and when does each occur?",
+          "latency_ms": 79.4148999848403,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.8254016145824439,
+              "cosine_distance": 0.17459838541755612,
+              "distance": 0.17459838541755612
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.7390726364211669,
+              "cosine_distance": 0.26092736357883306,
+              "distance": 0.26092736357883306
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.5333380381263482,
+              "cosine_distance": 0.46666196187365183,
+              "distance": 0.46666196187365183
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.45959344747105635,
+              "cosine_distance": 0.5404065525289437,
+              "distance": 0.5404065525289437
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4405306279659271,
+              "cosine_distance": 0.5594693720340729,
+              "distance": 0.5594693720340729
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "k": 5,
+        "per_query": {
+          "lk-v1-001": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-002": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-003": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-004": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-005": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          }
+        },
+        "aggregate_macro_mean": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9593415161981014
+        }
+      },
+      "latency_summary_ms": {
+        "mean": 98.11546000419185,
+        "per_query": {
+          "lk-v1-001": 75.81230002688244,
+          "lk-v1-002": 193.65969998762012,
+          "lk-v1-003": 68.60800000140443,
+          "lk-v1-004": 73.08240002021194,
+          "lk-v1-005": 79.4148999848403
+        },
+        "model_initialization_ms_excluded": 9782.038000004832
+      },
+      "macro_delta_vs_m9_4_baseline": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "ndcg_at_k": 0.0
+      }
+    },
+    "D": {
+      "configuration": {
+        "label": "vector_bm25_and_deduplication",
+        "rerank": true,
+        "deduplicate": true,
+        "vector_retrieval": true,
+        "top_k": 5,
+        "evaluation_k": 5,
+        "dataset_id_filter": "sri-lanka-india-retrieval-evaluation-v1",
+        "embedding_model": "BAAI/bge-base-en-v1.5",
+        "embedding_dimension": 768,
+        "similarity_threshold": null
+      },
+      "status": "completed",
+      "per_query": {
+        "lk-v1-001": {
+          "query_text": "According to Sri Lanka Tourism, where is Sigiriya located, approximately how high is its rock, and in what year was it designated a World Heritage Site?",
+          "latency_ms": 86.18159999605268,
+          "ranked_evidence_ids": [
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-climate-plan",
+            "ev-nasa-ch3",
+            "ev-isro-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.8383435953157102,
+              "cosine_distance": 0.16165640468428977,
+              "distance": 0.16165640468428977,
+              "reranking_score": 13.45280463226018
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.7749960191549088,
+              "cosine_distance": 0.2250039808450912,
+              "distance": 0.2250039808450912,
+              "reranking_score": 12.183949287776553
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.48922242256336346,
+              "cosine_distance": 0.5107775774366365,
+              "distance": 0.5107775774366365,
+              "reranking_score": 2.6853078179083365
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4107693854203639,
+              "cosine_distance": 0.5892306145796361,
+              "distance": 0.5892306145796361,
+              "reranking_score": 0.6999289448578101
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.36914157547281423,
+              "cosine_distance": 0.6308584245271858,
+              "distance": 0.6308584245271858,
+              "reranking_score": 0.1054031513595021
+            }
+          ]
+        },
+        "lk-v1-002": {
+          "query_text": "During which months does the southwest monsoon season occur in Sri Lanka, and which period is known as the northeast monsoon?",
+          "latency_ms": 69.19639999978244,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-sigiriya-cp",
+            "ev-nasa-ch3"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.7493822947328629,
+              "cosine_distance": 0.2506177052671371,
+              "distance": 0.2506177052671371,
+              "reranking_score": 7.645041941322841
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.6646993558198432,
+              "cosine_distance": 0.3353006441801568,
+              "distance": 0.3353006441801568,
+              "reranking_score": 5.30292146278723
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.545927389087459,
+              "cosine_distance": 0.45407261091254103,
+              "distance": 0.45407261091254103,
+              "reranking_score": 3.649161993155324
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.46271257213614847,
+              "cosine_distance": 0.5372874278638515,
+              "distance": 0.5372874278638515,
+              "reranking_score": 3.587557974796132
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.44678760906421,
+              "cosine_distance": 0.55321239093579,
+              "distance": 0.55321239093579,
+              "reranking_score": 1.349947539654985
+            }
+          ]
+        },
+        "lk-v1-003": {
+          "query_text": "According to the Central Bank of Sri Lanka, how much did the country's real GDP contract in 2022, and what major difficulties affected economic activity?",
+          "latency_ms": 71.47460000123829,
+          "ranked_evidence_ids": [
+            "ev-cbsl-economy",
+            "ev-cbsl-recovery",
+            "ev-sigiriya-tourism",
+            "ev-climate-plan",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-cbsl-economy",
+              "similarity": 0.7392503178566517,
+              "cosine_distance": 0.26074968214334826,
+              "distance": 0.26074968214334826,
+              "reranking_score": 7.248109801969681
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-cbsl-recovery",
+              "similarity": 0.6511686652202221,
+              "cosine_distance": 0.3488313347797779,
+              "distance": 0.3488313347797779,
+              "reranking_score": 5.697410098030017
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.4938143495431939,
+              "cosine_distance": 0.5061856504568061,
+              "distance": 0.5061856504568061,
+              "reranking_score": 3.744957507340236
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.5308705251890117,
+              "cosine_distance": 0.4691294748109883,
+              "distance": 0.4691294748109883,
+              "reranking_score": 2.54235646145607
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4656315764408372,
+              "cosine_distance": 0.5343684235591628,
+              "distance": 0.5343684235591628,
+              "reranking_score": 0.7941698055870968
+            }
+          ]
+        },
+        "lk-v1-004": {
+          "query_text": "When did India's Chandrayaan-3 mission land on the Moon, and what part of the Moon did it target?",
+          "latency_ms": 75.51030005561188,
+          "ranked_evidence_ids": [
+            "ev-isro-ch3",
+            "ev-nasa-ch3",
+            "ev-climate-plan",
+            "ev-sigiriya-cp",
+            "ev-monsoon-dcs"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-isro-ch3",
+              "similarity": 0.7395796645439284,
+              "cosine_distance": 0.26042033545607157,
+              "distance": 0.26042033545607157,
+              "reranking_score": 7.70969254037635
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.8389895654326951,
+              "cosine_distance": 0.1610104345673049,
+              "distance": 0.1610104345673049,
+              "reranking_score": 7.022314093847288
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.4434776373532251,
+              "cosine_distance": 0.5565223626467749,
+              "distance": 0.5565223626467749,
+              "reranking_score": 1.5753194570615399
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.4200798368358807,
+              "cosine_distance": 0.5799201631641193,
+              "distance": 0.5799201631641193,
+              "reranking_score": 1.0784131270284616
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.41181011059163675,
+              "cosine_distance": 0.5881898894083633,
+              "distance": 0.5881898894083633,
+              "reranking_score": 0.412197653918927
+            }
+          ]
+        },
+        "lk-v1-005": {
+          "query_text": "What are the four rainfall seasons identified by Sri Lanka's Department of Census and Statistics, and when does each occur?",
+          "latency_ms": 189.3258999916725,
+          "ranked_evidence_ids": [
+            "ev-climate-plan",
+            "ev-monsoon-dcs",
+            "ev-sigiriya-tourism",
+            "ev-nasa-ch3",
+            "ev-sigiriya-cp"
+          ],
+          "results": [
+            {
+              "rank": 1,
+              "evidence_id": "ev-climate-plan",
+              "similarity": 0.8254016145824439,
+              "cosine_distance": 0.17459838541755612,
+              "distance": 0.17459838541755612,
+              "reranking_score": 7.36804265074682
+            },
+            {
+              "rank": 2,
+              "evidence_id": "ev-monsoon-dcs",
+              "similarity": 0.7390726364211669,
+              "cosine_distance": 0.26092736357883306,
+              "distance": 0.26092736357883306,
+              "reranking_score": 3.4709748632856434
+            },
+            {
+              "rank": 3,
+              "evidence_id": "ev-sigiriya-tourism",
+              "similarity": 0.5333380381263482,
+              "cosine_distance": 0.46666196187365183,
+              "distance": 0.46666196187365183,
+              "reranking_score": 3.289654884149126
+            },
+            {
+              "rank": 4,
+              "evidence_id": "ev-nasa-ch3",
+              "similarity": 0.4405306279659271,
+              "cosine_distance": 0.5594693720340729,
+              "distance": 0.5594693720340729,
+              "reranking_score": 0.9351340935970842
+            },
+            {
+              "rank": 5,
+              "evidence_id": "ev-sigiriya-cp",
+              "similarity": 0.45959344747105635,
+              "cosine_distance": 0.5404065525289437,
+              "distance": 0.5404065525289437,
+              "reranking_score": 0.2968008267987612
+            }
+          ]
+        }
+      },
+      "metrics": {
+        "k": 5,
+        "per_query": {
+          "lk-v1-001": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-002": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-003": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 1.0
+          },
+          "lk-v1-004": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          },
+          "lk-v1-005": {
+            "precision_at_k": 0.4,
+            "recall_at_k": 1.0,
+            "mrr_at_k": 1.0,
+            "ndcg_at_k": 0.7967075809905066
+          }
+        },
+        "aggregate_macro_mean": {
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr_at_k": 1.0,
+          "ndcg_at_k": 0.9186830323962027
+        }
+      },
+      "latency_summary_ms": {
+        "mean": 98.33776000887156,
+        "per_query": {
+          "lk-v1-001": 86.18159999605268,
+          "lk-v1-002": 69.19639999978244,
+          "lk-v1-003": 71.47460000123829,
+          "lk-v1-004": 75.51030005561188,
+          "lk-v1-005": 189.3258999916725
+        },
+        "model_initialization_ms_excluded": 9782.038000004832
+      },
+      "macro_delta_vs_m9_4_baseline": {
+        "precision_at_k": 0.0,
+        "recall_at_k": 0.0,
+        "mrr_at_k": 0.0,
+        "ndcg_at_k": -0.040658483801898626
+      }
+    }
+  }
+}

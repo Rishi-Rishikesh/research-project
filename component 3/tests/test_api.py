@@ -1,0 +1,258 @@
+from collections.abc import Mapping
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import create_engine, func, select
+from sqlalchemy.orm import sessionmaker
+from sqlalchemy.pool import StaticPool
+
+from backend.api.main import create_app
+from backend.database.models import (
+    Base,
+    ChatTurnModel,
+    ConversationModel,
+    Dataset,
+    UserFeedbackModel,
+)
+from backend.llm.grounded_generation import GroundedGenerationResult
+from backend.llm.provider import LLMUnavailableError
+from backend.rag.retrieval import EvidenceRetrievalError
+import main as c3_module
+
+
+@pytest.fixture
+def api_client():
+    engine = create_engine(
+        "sqlite+pysqlite:///:memory:",
+        connect_args={"check_same_thread": False},
+        poolclass=StaticPool,
+    )
+    Base.metadata.create_all(engine)
+    factory = sessionmaker(bind=engine, expire_on_commit=False)
+    with factory.begin() as session:
+        session.add(Dataset(dataset_id="sample", name="Sample dataset", provenance={}))
+
+    retrieval_calls = []
+
+    def retriever(**kwargs):
+        retrieval_calls.append(kwargs)
+        return [{
+            "evidence_id": "ev-sample",
+            "content_id": "content-sample",
+            "dataset_id": kwargs.get("dataset_id"),
+            "extracted_content": "The source supports the sample statement.",
+            "source_url": "https://example.org/source",
+            "metadata": {"source_name": "Example"},
+            "similarity": 0.91,
+            "cosine_distance": 0.09,
+        }]
+
+    def analysis_runner(c3_input, question, *, provider):
+        assert c3_input.prediction is None
+        assert c3_input.ground_truth is None
+        assert c3_input.xai_outputs is None
+        assert c3_input.source_url == "https://example.org/source"
+        return {
+            "content_id": c3_input.content_id,
+            "dataset_id": c3_input.dataset_id,
+            "source_url": c3_input.source_url,
+            "explanation": "The evidence supports this limited explanation.",
+            "evidence": [{"evidence_id": "ev-sample", "extracted_content": "Evidence."}],
+            "prediction": None,
+            "credibility_score": None,
+            "xai_outputs": None,
+            "grounded_generation": {"abstained": False, "warnings": []},
+        }
+
+    def generator(*, question, evidence_records, provider, system_instruction):
+        return GroundedGenerationResult(
+            explanation="The source supports the statement.",
+            evidence_ids=["ev-sample"],
+            warnings=[],
+        )
+
+    app = create_app(
+        session_factory=factory,
+        retriever=retriever,
+        analysis_runner=analysis_runner,
+        conversation_generator=generator,
+    )
+    client = TestClient(app)
+    client.retrieval_calls = retrieval_calls
+    client.session_factory = factory
+    client.engine = engine
+    yield client
+    client.close()
+    engine.dispose()
+
+
+def test_health_and_openapi_are_available_without_database_access(api_client):
+    response = api_client.get("/health")
+    assert response.status_code == 200
+    assert response.json()["service"] == "truthlens-c3-api"
+    assert api_client.get("/openapi.json").status_code == 200
+    paths = api_client.get("/openapi.json").json()["paths"]
+    assert "/api/v1/analysis/explanations" in paths
+    assert "/api/v1/conversations/{conversation_id}/history" in paths
+    assert "/api/v1/feedback" in paths
+
+
+def test_analysis_uses_existing_c3_input_without_fabricating_c2_labels(api_client):
+    response = api_client.post(
+        "/api/v1/analysis/explanations",
+        json={"content": "A suspicious post", "dataset_id": "sample", "source_url": "https://example.org/source"},
+    )
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["explanation"].startswith("The evidence")
+    assert payload["prediction"] is None
+    assert payload["credibility_score"] is None
+    assert payload["xai_outputs"] is None
+    assert payload["submitted_source_url"] == "https://example.org/source"
+
+
+def test_analysis_api_runs_existing_c3_pipeline_with_retrieved_provenance(monkeypatch):
+    evidence_record = {
+        "evidence_id": "ev-c3",
+        "dataset_id": None,
+        "content_id": "content-c3",
+        "extracted_content": "A record returned by the retrieval service.",
+        "source_url": "https://example.org/evidence",
+        "metadata": {"source_name": "Source record"},
+        "similarity": 0.87,
+    }
+    monkeypatch.setattr(c3_module, "retrieve_evidence", lambda **_kwargs: [evidence_record])
+    monkeypatch.setattr(
+        c3_module,
+        "generate_grounded_explanation",
+        lambda **_kwargs: GroundedGenerationResult(
+            explanation="The supplied evidence states: a record returned by retrieval.",
+            evidence_ids=["ev-c3"],
+            warnings=["Source authenticity is not verified."],
+            abstained=False,
+        ),
+    )
+    client = TestClient(create_app(analysis_runner=c3_module.run_c3))
+
+    response = client.post(
+        "/api/v1/analysis/explanations",
+        json={"content": "A news claim", "source_url": "https://example.org/post"},
+    )
+
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result["prediction"] is None
+    assert result["credibility_score"] is None
+    assert result["submitted_source_url"] == "https://example.org/post"
+    assert result["evidence"][0]["evidence_id"] == "ev-c3"
+    assert result["evidence"][0]["source_url"] == "https://example.org/evidence"
+    assert result["grounded_generation"]["evidence_ids"] == ["ev-c3"]
+    assert result["warnings"] == ["Source authenticity is not verified."]
+
+
+def test_evidence_search_passes_production_options_without_rerank_or_dedup(api_client):
+    response = api_client.post(
+        "/api/v1/evidence/search",
+        json={"query": "sample claim", "dataset_id": "sample", "top_k": 7},
+    )
+    assert response.status_code == 200
+    assert response.json()["results"][0]["evidence_id"] == "ev-sample"
+    call = api_client.retrieval_calls[-1]
+    assert call["dataset_id"] == "sample"
+    assert call["top_k"] == 7
+    assert call["rerank"] is False
+    assert call["deduplicate"] is False
+
+
+def test_retrieval_errors_return_safe_retryable_response(api_client):
+    def unavailable(**_kwargs):
+        raise EvidenceRetrievalError("private database connection detail")
+
+    api_client.app.state.retriever = unavailable
+    response = api_client.post("/api/v1/evidence/search", json={"query": "a claim"})
+    assert response.status_code == 503
+    assert response.json()["error"]["code"] == "retrieval_unavailable"
+    assert response.json()["error"]["retryable"] is True
+    assert "private database" not in response.text
+
+
+def test_conversation_message_history_citations_and_feedback_persist(api_client):
+    created = api_client.post("/api/v1/conversations", json={"dataset_id": "sample"})
+    assert created.status_code == 201
+    conversation_id = created.json()["conversation_id"]
+
+    sent = api_client.post(
+        f"/api/v1/conversations/{conversation_id}/messages",
+        json={"message": "What supports the post?"},
+    )
+    assert sent.status_code == 200, sent.text
+    message = sent.json()
+    assistant_turn_id = message["assistant_turn"]["turn_id"]
+    assert message["evidence_ids"] == ["ev-sample"]
+    assert message["generation_status"] == "succeeded"
+
+    history = api_client.get(f"/api/v1/conversations/{conversation_id}/history")
+    assert history.status_code == 200
+    assert [turn["role"] for turn in history.json()["turns"]] == ["user", "assistant"]
+
+    citations = api_client.get(
+        f"/api/v1/conversations/{conversation_id}/turns/{assistant_turn_id}/citations"
+    )
+    assert citations.status_code == 200
+    assert citations.json()["resolution_status"] == "resolved"
+    assert citations.json()["citations"][0]["source_url"] == "https://example.org/source"
+
+    feedback = api_client.post(
+        "/api/v1/feedback",
+        json={"rating": 5, "comment": "Helpful", "conversation_id": conversation_id,
+              "assistant_turn_id": assistant_turn_id},
+    )
+    assert feedback.status_code == 201, feedback.text
+    assert feedback.json()["rating"] == 5
+
+    with api_client.session_factory() as session:
+        assert session.scalar(select(func.count()).select_from(ConversationModel)) == 1
+        assert session.scalar(select(func.count()).select_from(ChatTurnModel)) == 2
+        assert session.scalar(select(func.count()).select_from(UserFeedbackModel)) == 1
+
+
+def test_provider_failure_is_safe_and_failure_turns_are_saved(api_client):
+    def failing_generator(**_kwargs):
+        raise LLMUnavailableError("credential or token must never appear in response")
+
+    api_client.app.state.conversation_generator = failing_generator
+    conversation_id = api_client.post("/api/v1/conversations", json={}).json()["conversation_id"]
+    response = api_client.post(
+        f"/api/v1/conversations/{conversation_id}/messages",
+        json={"message": "Please explain."},
+    )
+    assert response.status_code == 502
+    assert response.json()["error"]["code"] == "provider_unavailable"
+    assert "credential" not in response.text
+    with api_client.session_factory() as session:
+        rows = session.scalars(
+            select(ChatTurnModel).where(ChatTurnModel.conversation_id == conversation_id)
+        ).all()
+        assert [row.generation_status for row in rows] == ["not_applicable", "failed"]
+
+
+def test_invalid_requests_and_unknown_references_have_stable_statuses(api_client):
+    assert api_client.post("/api/v1/analysis/explanations", json={"content": " "}).status_code == 422
+    assert api_client.post("/api/v1/conversations", json={"dataset_id": "missing"}).status_code == 404
+    response = api_client.get("/api/v1/conversations/missing/history")
+    assert response.status_code == 404
+    assert response.json()["error"]["code"] == "conversation_not_found"
+
+
+def test_feedback_cannot_reference_an_assistant_turn_from_another_conversation(api_client):
+    first = api_client.post("/api/v1/conversations", json={}).json()["conversation_id"]
+    second = api_client.post("/api/v1/conversations", json={}).json()["conversation_id"]
+    sent = api_client.post(
+        f"/api/v1/conversations/{first}/messages", json={"message": "Question"}
+    )
+    turn_id = sent.json()["assistant_turn"]["turn_id"]
+    response = api_client.post(
+        "/api/v1/feedback",
+        json={"rating": 4, "conversation_id": second, "assistant_turn_id": turn_id},
+    )
+    assert response.status_code == 422
