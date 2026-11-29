@@ -63,6 +63,7 @@ class EvidenceSearchResponse(APIModel):
 class AnalysisResponse(APIModel):
     content_id: str
     dataset_id: str | None
+    submitted_source_url: str | None = None
     explanation: str
     evidence: list[dict[str, Any]]
     prediction: str | None = None

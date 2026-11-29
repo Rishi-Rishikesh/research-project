@@ -219,6 +219,7 @@ def create_app(
         return AnalysisResponse(
             content_id=str(result.get("content_id", c3_input.content_id)),
             dataset_id=result.get("dataset_id"),
+            submitted_source_url=result.get("source_url"),
             explanation=str(result.get("explanation", "")),
             evidence=list(result.get("evidence") or []),
             prediction=result.get("prediction"),

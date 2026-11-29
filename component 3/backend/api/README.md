@@ -34,6 +34,8 @@ Example analysis request:
 when one is omitted. It returns the explanation, evidence records, validated
 grounded-generation details, warnings, and abstention state. Since this C3 API
 does not run C2, `prediction`, `credibility_score`, and `xai_outputs` are null.
+The optional `submitted_source_url` response value echoes the user's URL as
+provenance metadata; the URL is neither fetched nor verified.
 Submitted analysis content/results are not persisted by this endpoint; persistent
 conversation turns and feedback are stored separately.
 
