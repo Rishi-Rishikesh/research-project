@@ -1,0 +1,288 @@
+﻿{
+    "schema_version":  "1.0",
+    "benchmark_name":  "Sri Lanka-India Retrieval Evaluation Benchmark",
+    "benchmark_version":  "v1",
+    "dataset_id":  "sri-lanka-india-retrieval-evaluation-v1",
+    "manifest_status":  "frozen",
+    "frozen":  true,
+    "prepared_date":  "2026-11-29",
+    "researcher_approval":  {
+                                "final_annotation_csv_approved":  true,
+                                "approval_basis":  "User confirmed researcher review and approval of the final annotation CSV."
+                            },
+    "annotation":  {
+                       "status":  "complete_researcher_approved",
+                       "csv_file":  "sri_lanka_india_human_annotation_final_v1.csv",
+                       "csv_sha256":  "3E6619B96B4D4B06399CE5A24B3984837AECD6B9ECF91256AFA699B6AE9A3ED4",
+                       "original_worksheet_file":  "sri_lanka_india_human_annotation_worksheet.csv",
+                       "original_worksheet_sha256":  "513CA9FE1385613F8DFBF7531E895A829180351AAEBAC179AB08D27637BFD89A",
+                       "change_log_file":  "sri_lanka_india_human_annotation_final_v1_change_log.md",
+                       "validation_report_file":  "sri_lanka_india_human_annotation_final_v1_validation_report.md",
+                       "judged_pair_count":  40,
+                       "query_ids":  [
+                                         "lk-v1-001",
+                                         "lk-v1-002",
+                                         "lk-v1-003",
+                                         "lk-v1-004",
+                                         "lk-v1-005"
+                                     ],
+                       "evidence_ids":  [
+                                            "ev-cbsl-economy",
+                                            "ev-cbsl-recovery",
+                                            "ev-climate-plan",
+                                            "ev-isro-ch3",
+                                            "ev-monsoon-dcs",
+                                            "ev-nasa-ch3",
+                                            "ev-sigiriya-cp",
+                                            "ev-sigiriya-tourism"
+                                        ],
+                       "judged_pairs":  [
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-sigiriya-tourism",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-sigiriya-cp",
+                                                "relevance_score":  1
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-monsoon-dcs",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-climate-plan",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-cbsl-economy",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-cbsl-recovery",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-isro-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-001",
+                                                "evidence_id":  "ev-nasa-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-sigiriya-cp",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-monsoon-dcs",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-climate-plan",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-cbsl-economy",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-cbsl-recovery",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-isro-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-nasa-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-002",
+                                                "evidence_id":  "ev-sigiriya-tourism",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-monsoon-dcs",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-climate-plan",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-cbsl-economy",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-cbsl-recovery",
+                                                "relevance_score":  1
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-isro-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-nasa-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-sigiriya-tourism",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-003",
+                                                "evidence_id":  "ev-sigiriya-cp",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-climate-plan",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-cbsl-economy",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-cbsl-recovery",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-isro-ch3",
+                                                "relevance_score":  1
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-nasa-ch3",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-sigiriya-tourism",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-sigiriya-cp",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-004",
+                                                "evidence_id":  "ev-monsoon-dcs",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-cbsl-economy",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-cbsl-recovery",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-isro-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-nasa-ch3",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-sigiriya-tourism",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-sigiriya-cp",
+                                                "relevance_score":  0
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-monsoon-dcs",
+                                                "relevance_score":  2
+                                            },
+                                            {
+                                                "query_id":  "lk-v1-005",
+                                                "evidence_id":  "ev-climate-plan",
+                                                "relevance_score":  1
+                                            }
+                                        ],
+                       "scoring_rubric":  [
+                                              {
+                                                  "score":  0,
+                                                  "label":  "unrelated"
+                                              },
+                                              {
+                                                  "score":  1,
+                                                  "label":  "partially relevant"
+                                              },
+                                              {
+                                                  "score":  2,
+                                                  "label":  "directly relevant"
+                                              }
+                                          ],
+                       "score_distribution":  {
+                                                  "0":  30,
+                                                  "1":  4,
+                                                  "2":  6
+                                              },
+                       "annotator_ids":  [
+                                             "Rishikesh"
+                                         ]
+                   },
+    "source_record_verification":  {
+                                       "status":  "limited_not_independently_verified",
+                                       "limitation":  "The worksheet mappings are internally consistent, but no independent canonical Sri Lanka-India query/evidence source-record files were found in the workspace. The separate retrieval pilot records define different IDs. Do not treat these ID/title/URL mappings as independently confirmed.",
+                                       "query_id_title_text_mappings_independently_verified":  false,
+                                       "evidence_id_title_url_mappings_independently_verified":  false,
+                                       "no_mappings_invented":  true
+                                   },
+    "validation":  {
+                       "row_count_40":  true,
+                       "unique_pairs_40":  true,
+                       "score_values_integer_0_to_2":  true,
+                       "all_rationales_nonempty":  true,
+                       "all_annotators_nonempty":  true,
+                       "five_query_ids":  true,
+                       "eight_evidence_ids":  true,
+                       "query_text_mapping_consistent":  true,
+                       "evidence_title_excerpt_url_mapping_consistent":  true,
+                       "csv_hash_matches_change_log":  true,
+                       "manifest_pairs_and_scores_confirmed_against_csv":  true
+                   },
+    "metrics":  {
+                    "calculated":  false
+                },
+    "frozen_date":  "2026-11-29"
+}

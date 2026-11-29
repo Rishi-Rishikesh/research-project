@@ -1,0 +1,287 @@
+{
+  "manifest_schema_version": "1.0",
+  "dataset_version": "truthlens-retrieval-eval-pilot-v1",
+  "manifest_version": "m9.2.5-candidate-v1",
+  "approval_status": "query_selection_approved_by_researcher",
+  "frozen": false,
+  "proposed_selected_query_ids": [
+    "rp-v1-001",
+    "rp-v1-002",
+    "rp-v1-003",
+    "rp-v1-004",
+    "rp-v1-005"
+  ],
+  "evidence_ids": [
+    "eval-ev-001-nasa-2027-eclipse",
+    "eval-ev-002-national-geographic-hurricane-shark",
+    "eval-ev-003-who-garlic-covid-guidance",
+    "eval-ev-004-pubmed-garlic-extract-rct",
+    "eval-ev-005-pmc-garlic-formula-rct",
+    "proposal-ev-afp-melissa-shark-video"
+  ],
+  "query_decisions": [
+    {
+      "proposed_query_id": "rp-v1-001",
+      "original_query_id": "rq-001",
+      "decision": "retain",
+      "query_text": "According to NASA's 2027 eclipse catalogue, what type of solar eclipse is listed for August 2, and what central duration is given?",
+      "rationale": "Specific, answerable question about a primary NASA catalogue entry; source basis is direct to the wording.",
+      "source_basis_evidence_ids": [
+        "eval-ev-001-nasa-2027-eclipse"
+      ]
+    },
+    {
+      "proposed_query_id": "rp-v1-002",
+      "original_query_id": "rq-002",
+      "decision": "retain",
+      "query_text": "In Thomas P. Peschak's account, what happened to his great-white-shark photograph during Hurricane Irene?",
+      "rationale": "Specific, answerable question about the photographer account, without claiming it is the unidentified original image.",
+      "source_basis_evidence_ids": [
+        "eval-ev-002-national-geographic-hurricane-shark"
+      ],
+      "overlap_note": "Shares the same National Geographic article with rp-v1-003; both are retained for this pilot at the researcher's direction."
+    },
+    {
+      "proposed_query_id": "rp-v1-003",
+      "original_query_id": "rq-003",
+      "decision": "retain",
+      "query_text": "Which later storm-related recirculations of the shark photograph does Peschak describe?",
+      "rationale": "A distinct detail question about the same source account; retained for this pilot at the researcher's direction.",
+      "source_basis_evidence_ids": [
+        "eval-ev-002-national-geographic-hurricane-shark"
+      ],
+      "overlap_note": "Shares the same National Geographic source and related information need with rp-v1-002; likely overlap should be considered during interpretation of results."
+    },
+    {
+      "proposed_query_id": "rp-v1-004",
+      "original_query_id": "rq-004",
+      "decision": "retain",
+      "query_text": "What evidence does AFP Fact Check cite for concluding that the Instagram shark-in-Jamaica video after Hurricane Melissa was AI generated?",
+      "rationale": "Names the exact AFP report and video claim, with a traceable source basis.",
+      "source_basis_evidence_ids": [
+        "proposal-ev-afp-melissa-shark-video"
+      ]
+    },
+    {
+      "proposed_query_id": "rp-v1-005",
+      "original_query_id": "rq-005",
+      "decision": "retain_with_revised_wording",
+      "query_text": "What does WHO's 2020 COVID-19 food-and-nutrition Q&A say about eating garlic, and what outcomes did two randomized studies report for the specific garlic-based oral formulations they tested?",
+      "rationale": "Distinct multi-source question. The revised wording identifies the historical WHO page and avoids implying the studies tested garlic water.",
+      "source_basis_evidence_ids": [
+        "eval-ev-003-who-garlic-covid-guidance",
+        "eval-ev-004-pubmed-garlic-extract-rct",
+        "eval-ev-005-pmc-garlic-formula-rct"
+      ]
+    }
+  ],
+  "original_query_relationships": [
+    {
+      "original_query_id": "rq-001",
+      "proposal_query_id": "rp-v1-001",
+      "original_query_preserved": true
+    },
+    {
+      "original_query_id": "rq-002",
+      "proposal_query_id": "rp-v1-002",
+      "original_query_preserved": true
+    },
+    {
+      "original_query_id": "rq-003",
+      "proposal_query_id": "rp-v1-003",
+      "original_query_preserved": true
+    },
+    {
+      "original_query_id": "rq-004",
+      "proposal_query_id": "rp-v1-004",
+      "original_query_preserved": true
+    },
+    {
+      "original_query_id": "rq-005",
+      "proposal_query_id": "rp-v1-005",
+      "original_query_preserved": true
+    }
+  ],
+  "candidate_evidence_sources": [
+    {
+      "evidence_id": "eval-ev-001-nasa-2027-eclipse",
+      "source_name": "NASA Goddard Space Flight Center, Eclipse Web Site",
+      "source_url": "https://eclipse.gsfc.nasa.gov/OH/OH2027.html"
+    },
+    {
+      "evidence_id": "eval-ev-002-national-geographic-hurricane-shark",
+      "source_name": "National Geographic",
+      "source_url": "https://www.nationalgeographic.com/magazine/article/my-shark-photo-took-over-the-internet-inspiring-countless-fakes-and-real-awareness"
+    },
+    {
+      "evidence_id": "eval-ev-003-who-garlic-covid-guidance",
+      "source_name": "World Health Organization",
+      "source_url": "https://www.who.int/news-room/questions-and-answers/item/coronavirus-disease-covid-19-food-safety-and-nutrition"
+    },
+    {
+      "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct",
+      "source_name": "U.S. National Library of Medicine, PubMed",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/36998289/"
+    },
+    {
+      "evidence_id": "eval-ev-005-pmc-garlic-formula-rct",
+      "source_name": "PubMed Central, U.S. National Library of Medicine",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10452047/"
+    },
+    {
+      "evidence_id": "proposal-ev-afp-melissa-shark-video",
+      "source_name": "AFP Fact Check",
+      "source_url": "https://factcheck.afp.com/doc.afp.com.83T98NQ"
+    }
+  ],
+  "annotation_pool": {
+    "method": "full cross product of all five selected query IDs and all six evidence IDs; pair presence is not a relevance judgment",
+    "candidate_pair_count": 30,
+    "candidate_pairs": [
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "eval-ev-001-nasa-2027-eclipse"
+      },
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "eval-ev-002-national-geographic-hurricane-shark"
+      },
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "eval-ev-003-who-garlic-covid-guidance"
+      },
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct"
+      },
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "eval-ev-005-pmc-garlic-formula-rct"
+      },
+      {
+        "query_id": "rp-v1-001",
+        "evidence_id": "proposal-ev-afp-melissa-shark-video"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "eval-ev-001-nasa-2027-eclipse"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "eval-ev-002-national-geographic-hurricane-shark"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "eval-ev-003-who-garlic-covid-guidance"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "eval-ev-005-pmc-garlic-formula-rct"
+      },
+      {
+        "query_id": "rp-v1-002",
+        "evidence_id": "proposal-ev-afp-melissa-shark-video"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "eval-ev-001-nasa-2027-eclipse"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "eval-ev-002-national-geographic-hurricane-shark"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "eval-ev-003-who-garlic-covid-guidance"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "eval-ev-005-pmc-garlic-formula-rct"
+      },
+      {
+        "query_id": "rp-v1-003",
+        "evidence_id": "proposal-ev-afp-melissa-shark-video"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "eval-ev-001-nasa-2027-eclipse"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "eval-ev-002-national-geographic-hurricane-shark"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "eval-ev-003-who-garlic-covid-guidance"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "eval-ev-005-pmc-garlic-formula-rct"
+      },
+      {
+        "query_id": "rp-v1-004",
+        "evidence_id": "proposal-ev-afp-melissa-shark-video"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "eval-ev-001-nasa-2027-eclipse"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "eval-ev-002-national-geographic-hurricane-shark"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "eval-ev-003-who-garlic-covid-guidance"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "eval-ev-004-pubmed-garlic-extract-rct"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "eval-ev-005-pmc-garlic-formula-rct"
+      },
+      {
+        "query_id": "rp-v1-005",
+        "evidence_id": "proposal-ev-afp-melissa-shark-video"
+      }
+    ],
+    "qrels_template_source": "replacement_qrels_template_v1.jsonl",
+    "qrels_rows_to_exclude": [],
+    "relevance_scores_assigned": false,
+    "annotation_fields_null": true
+  },
+  "approval_decisions_required": [
+    "Review and complete human relevance annotations for the 30 candidate pairs.",
+    "Confirm annotator roles, blinded review procedure, and disagreement adjudication.",
+    "After annotation and any adjudication, decide whether to freeze a versioned benchmark snapshot."
+  ],
+  "limitations": [
+    "The pilot is small and source-aware; it does not support broad claims about retrieval performance.",
+    "rp-v1-002 and rp-v1-003 share a National Geographic source and may have overlapping information needs; both are retained by researcher decision.",
+    "The WHO page is dated 2020-08-14 and is no longer updated; rp-v1-005 explicitly asks about that historical page.",
+    "The two clinical studies test different garlic-based oral formulations; neither tests garlic water.",
+    "Source-basis links identify source material used to draft queries and are not relevance labels.",
+    "No relevance annotations have been completed; the benchmark is not frozen."
+  ],
+  "annotation_status": "not_started",
+  "selection_decision": {
+    "decision_maker": "researcher",
+    "decision": "retain all five proposals including rp-v1-003",
+    "recorded_in_milestone": "M9.2.5",
+    "selection_status": "approved"
+  }
+}

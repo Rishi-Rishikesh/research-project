@@ -1,0 +1,6 @@
+{"schema_version":"1.0","query_id":"rq-001","evidence_id":"eval-ev-001-nasa-2027-eclipse","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"awaiting_human_relevance_annotation"}
+{"schema_version":"1.0","query_id":"rq-002","evidence_id":"eval-ev-002-national-geographic-hurricane-shark","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"source_match_unverified"}
+{"schema_version":"1.0","query_id":"rq-003","evidence_id":"eval-ev-002-national-geographic-hurricane-shark","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"source_match_unverified"}
+{"schema_version":"1.0","query_id":"rq-005","evidence_id":"eval-ev-003-who-garlic-covid-guidance","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"awaiting_human_relevance_annotation"}
+{"schema_version":"1.0","query_id":"rq-005","evidence_id":"eval-ev-004-pubmed-garlic-extract-rct","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"awaiting_human_relevance_annotation"}
+{"schema_version":"1.0","query_id":"rq-005","evidence_id":"eval-ev-005-pmc-garlic-formula-rct","relevance_score":null,"annotation_rationale":null,"annotator_id_or_role":null,"review_status":"awaiting_human_relevance_annotation"}
