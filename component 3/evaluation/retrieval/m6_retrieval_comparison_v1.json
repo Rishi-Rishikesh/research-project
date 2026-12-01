@@ -1,0 +1,436 @@
+{
+  "report_version": "m6-retrieval-comparison-v1",
+  "frozen_manifest": "sri_lanka_india_retrieval_benchmark_v1_manifest.json",
+  "frozen_manifest_sha256": "A5E492119C92EEEBCF2326D67AD5021CC9795B820452E48E6EA3BD037BC0496C",
+  "annotation_csv_expected_sha256": "3E6619B96B4D4B06399CE5A24B3984837AECD6B9ECF91256AFA699B6AE9A3ED4",
+  "annotation_csv_workspace_sha256": "EF56F8AA9D5C585CDE85B4E071891F304108876024362BFD762F362531368152",
+  "annotation_csv_matches_frozen_manifest": false,
+  "qrels_source": "40 embedded judged pairs in the unchanged frozen manifest",
+  "qrels_pair_count": 40,
+  "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+  "live_corpus_evidence_ids": [
+    "ev-cbsl-economy",
+    "ev-cbsl-recovery",
+    "ev-climate-plan",
+    "ev-isro-ch3",
+    "ev-monsoon-dcs",
+    "ev-nasa-ch3",
+    "ev-sigiriya-cp",
+    "ev-sigiriya-tourism"
+  ],
+  "embedding_model": "BAAI/bge-base-en-v1.5",
+  "old_configuration": "BGE vector-only top-5 (preserved v1 snapshot)",
+  "new_configuration": "BGE vector candidates (3x pool), stable exact named-publisher preference, conservative exact deduplication, return top-5; BM25 disabled",
+  "old_rankings": {
+    "lk-v1-001": [
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-climate-plan",
+      "ev-nasa-ch3",
+      "ev-isro-ch3"
+    ],
+    "lk-v1-002": [
+      "ev-climate-plan",
+      "ev-monsoon-dcs",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-nasa-ch3"
+    ],
+    "lk-v1-003": [
+      "ev-cbsl-economy",
+      "ev-cbsl-recovery",
+      "ev-climate-plan",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp"
+    ],
+    "lk-v1-004": [
+      "ev-nasa-ch3",
+      "ev-isro-ch3",
+      "ev-climate-plan",
+      "ev-sigiriya-cp",
+      "ev-monsoon-dcs"
+    ],
+    "lk-v1-005": [
+      "ev-climate-plan",
+      "ev-monsoon-dcs",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-nasa-ch3"
+    ]
+  },
+  "new_rankings": {
+    "lk-v1-001": [
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-climate-plan",
+      "ev-nasa-ch3",
+      "ev-isro-ch3"
+    ],
+    "lk-v1-002": [
+      "ev-climate-plan",
+      "ev-monsoon-dcs",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-nasa-ch3"
+    ],
+    "lk-v1-003": [
+      "ev-cbsl-economy",
+      "ev-cbsl-recovery",
+      "ev-climate-plan",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp"
+    ],
+    "lk-v1-004": [
+      "ev-nasa-ch3",
+      "ev-isro-ch3",
+      "ev-climate-plan",
+      "ev-sigiriya-cp",
+      "ev-monsoon-dcs"
+    ],
+    "lk-v1-005": [
+      "ev-monsoon-dcs",
+      "ev-climate-plan",
+      "ev-sigiriya-tourism",
+      "ev-sigiriya-cp",
+      "ev-nasa-ch3"
+    ]
+  },
+  "named_source_matches": {
+    "lk-v1-001": [
+      "ev-sigiriya-tourism"
+    ],
+    "lk-v1-002": [],
+    "lk-v1-003": [
+      "ev-cbsl-economy",
+      "ev-cbsl-recovery"
+    ],
+    "lk-v1-004": [],
+    "lk-v1-005": [
+      "ev-monsoon-dcs"
+    ]
+  },
+  "new_result_details": {
+    "lk-v1-001": [
+      {
+        "evidence_id": "ev-sigiriya-tourism",
+        "similarity": 0.8383435953157102,
+        "source_url": "https://www.srilanka.travel/attractions/sigiriya",
+        "source_reference": "Official Sri Lanka Tourism Sigiriya attraction page",
+        "source_name": "Sri Lanka Tourism (official site)",
+        "source_title": "Sigiriya | Sri Lanka Tourism",
+        "named_source_match": true
+      },
+      {
+        "evidence_id": "ev-sigiriya-cp",
+        "similarity": 0.7749960191549088,
+        "source_url": "https://tourism.cp.gov.lk/en/sigiriya",
+        "source_reference": "Official Central Province Tourism Sigiriya destination page",
+        "source_name": "Central Province Tourism Department",
+        "source_title": "Sigiriya | Central Province Tourism Department",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-climate-plan",
+        "similarity": 0.48922242256336346,
+        "source_url": "https://env.gov.lk/web/images/pdf/divisions/climate_change_division/publications/new/3_nap_for_sri_lanka_2016_2025.pdf",
+        "source_reference": "Official plan, section 2.1 “Climate in Sri Lanka”, PDF page 26",
+        "source_name": "Climate Change Secretariat, Ministry of Mahaweli Development and Environment, Sri Lanka",
+        "source_title": "National Adaptation Plan for Climate Change Impacts in Sri Lanka: 2016–2025",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-nasa-ch3",
+        "similarity": 0.4107693854203639,
+        "source_url": "https://science.nasa.gov/mission/chandrayaan-3/",
+        "source_reference": "Official NASA Science Chandrayaan-3 mission page",
+        "source_name": "NASA Science",
+        "source_title": "Chandrayaan-3",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-isro-ch3",
+        "similarity": 0.36914157547281423,
+        "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3.html",
+        "source_reference": "Official ISRO Chandrayaan-3 mission page; updates dated 14 July and 23 August 2023",
+        "source_name": "Indian Space Research Organisation (ISRO)",
+        "source_title": "Chandrayaan-3 mission updates",
+        "named_source_match": false
+      }
+    ],
+    "lk-v1-002": [
+      {
+        "evidence_id": "ev-climate-plan",
+        "similarity": 0.7493822947328629,
+        "source_url": "https://env.gov.lk/web/images/pdf/divisions/climate_change_division/publications/new/3_nap_for_sri_lanka_2016_2025.pdf",
+        "source_reference": "Official plan, section 2.1 “Climate in Sri Lanka”, PDF page 26",
+        "source_name": "Climate Change Secretariat, Ministry of Mahaweli Development and Environment, Sri Lanka",
+        "source_title": "National Adaptation Plan for Climate Change Impacts in Sri Lanka: 2016–2025",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-monsoon-dcs",
+        "similarity": 0.6646993558198432,
+        "source_url": "https://www.statistics.gov.lk/abstract2024/chapter1",
+        "source_reference": "Official Statistical Abstract 2024, Chapter I, Climate/Rainfall section",
+        "source_name": "Department of Census and Statistics, Sri Lanka",
+        "source_title": "Statistical Abstract 2024, Chapter I — Area and Climate",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-tourism",
+        "similarity": 0.545927389087459,
+        "source_url": "https://www.srilanka.travel/attractions/sigiriya",
+        "source_reference": "Official Sri Lanka Tourism Sigiriya attraction page",
+        "source_name": "Sri Lanka Tourism (official site)",
+        "source_title": "Sigiriya | Sri Lanka Tourism",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-cp",
+        "similarity": 0.46271257213614847,
+        "source_url": "https://tourism.cp.gov.lk/en/sigiriya",
+        "source_reference": "Official Central Province Tourism Sigiriya destination page",
+        "source_name": "Central Province Tourism Department",
+        "source_title": "Sigiriya | Central Province Tourism Department",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-nasa-ch3",
+        "similarity": 0.44678760906421,
+        "source_url": "https://science.nasa.gov/mission/chandrayaan-3/",
+        "source_reference": "Official NASA Science Chandrayaan-3 mission page",
+        "source_name": "NASA Science",
+        "source_title": "Chandrayaan-3",
+        "named_source_match": false
+      }
+    ],
+    "lk-v1-003": [
+      {
+        "evidence_id": "ev-cbsl-economy",
+        "similarity": 0.7392503178566517,
+        "source_url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/publications/annual_report/2022/en/5_Chapter_01.pdf",
+        "source_reference": "Official Annual Report 2022, Chapter 1, section 1.2, “Macroeconomic Developments in 2022”",
+        "source_name": "Central Bank of Sri Lanka",
+        "source_title": "Annual Report 2022, Chapter 1 — Economic Overview",
+        "named_source_match": true
+      },
+      {
+        "evidence_id": "ev-cbsl-recovery",
+        "similarity": 0.6511686652202221,
+        "source_url": "https://www.cbsl.gov.lk/sites/default/files/cbslweb_documents/press/pr/press_20250407_annual_economi_review_2024_e.pdf",
+        "source_reference": "Official AER 2024 release PDF, infographic/annexure “At the height of crisis vs 2024”",
+        "source_name": "Central Bank of Sri Lanka",
+        "source_title": "Recovery of the Sri Lankan Economy as Reflected in the Annual Economic Review 2024",
+        "named_source_match": true
+      },
+      {
+        "evidence_id": "ev-climate-plan",
+        "similarity": 0.5308705251890117,
+        "source_url": "https://env.gov.lk/web/images/pdf/divisions/climate_change_division/publications/new/3_nap_for_sri_lanka_2016_2025.pdf",
+        "source_reference": "Official plan, section 2.1 “Climate in Sri Lanka”, PDF page 26",
+        "source_name": "Climate Change Secretariat, Ministry of Mahaweli Development and Environment, Sri Lanka",
+        "source_title": "National Adaptation Plan for Climate Change Impacts in Sri Lanka: 2016–2025",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-tourism",
+        "similarity": 0.4938143495431939,
+        "source_url": "https://www.srilanka.travel/attractions/sigiriya",
+        "source_reference": "Official Sri Lanka Tourism Sigiriya attraction page",
+        "source_name": "Sri Lanka Tourism (official site)",
+        "source_title": "Sigiriya | Sri Lanka Tourism",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-cp",
+        "similarity": 0.4656315764408372,
+        "source_url": "https://tourism.cp.gov.lk/en/sigiriya",
+        "source_reference": "Official Central Province Tourism Sigiriya destination page",
+        "source_name": "Central Province Tourism Department",
+        "source_title": "Sigiriya | Central Province Tourism Department",
+        "named_source_match": false
+      }
+    ],
+    "lk-v1-004": [
+      {
+        "evidence_id": "ev-nasa-ch3",
+        "similarity": 0.8389895654326951,
+        "source_url": "https://science.nasa.gov/mission/chandrayaan-3/",
+        "source_reference": "Official NASA Science Chandrayaan-3 mission page",
+        "source_name": "NASA Science",
+        "source_title": "Chandrayaan-3",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-isro-ch3",
+        "similarity": 0.7395796645439284,
+        "source_url": "https://www.isro.gov.in/ISRO_EN/Chandrayaan3.html",
+        "source_reference": "Official ISRO Chandrayaan-3 mission page; updates dated 14 July and 23 August 2023",
+        "source_name": "Indian Space Research Organisation (ISRO)",
+        "source_title": "Chandrayaan-3 mission updates",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-climate-plan",
+        "similarity": 0.4434776373532251,
+        "source_url": "https://env.gov.lk/web/images/pdf/divisions/climate_change_division/publications/new/3_nap_for_sri_lanka_2016_2025.pdf",
+        "source_reference": "Official plan, section 2.1 “Climate in Sri Lanka”, PDF page 26",
+        "source_name": "Climate Change Secretariat, Ministry of Mahaweli Development and Environment, Sri Lanka",
+        "source_title": "National Adaptation Plan for Climate Change Impacts in Sri Lanka: 2016–2025",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-cp",
+        "similarity": 0.4200798368358807,
+        "source_url": "https://tourism.cp.gov.lk/en/sigiriya",
+        "source_reference": "Official Central Province Tourism Sigiriya destination page",
+        "source_name": "Central Province Tourism Department",
+        "source_title": "Sigiriya | Central Province Tourism Department",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-monsoon-dcs",
+        "similarity": 0.41181011059163675,
+        "source_url": "https://www.statistics.gov.lk/abstract2024/chapter1",
+        "source_reference": "Official Statistical Abstract 2024, Chapter I, Climate/Rainfall section",
+        "source_name": "Department of Census and Statistics, Sri Lanka",
+        "source_title": "Statistical Abstract 2024, Chapter I — Area and Climate",
+        "named_source_match": false
+      }
+    ],
+    "lk-v1-005": [
+      {
+        "evidence_id": "ev-monsoon-dcs",
+        "similarity": 0.7390726364211669,
+        "source_url": "https://www.statistics.gov.lk/abstract2024/chapter1",
+        "source_reference": "Official Statistical Abstract 2024, Chapter I, Climate/Rainfall section",
+        "source_name": "Department of Census and Statistics, Sri Lanka",
+        "source_title": "Statistical Abstract 2024, Chapter I — Area and Climate",
+        "named_source_match": true
+      },
+      {
+        "evidence_id": "ev-climate-plan",
+        "similarity": 0.8254016145824439,
+        "source_url": "https://env.gov.lk/web/images/pdf/divisions/climate_change_division/publications/new/3_nap_for_sri_lanka_2016_2025.pdf",
+        "source_reference": "Official plan, section 2.1 “Climate in Sri Lanka”, PDF page 26",
+        "source_name": "Climate Change Secretariat, Ministry of Mahaweli Development and Environment, Sri Lanka",
+        "source_title": "National Adaptation Plan for Climate Change Impacts in Sri Lanka: 2016–2025",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-tourism",
+        "similarity": 0.5333380381263482,
+        "source_url": "https://www.srilanka.travel/attractions/sigiriya",
+        "source_reference": "Official Sri Lanka Tourism Sigiriya attraction page",
+        "source_name": "Sri Lanka Tourism (official site)",
+        "source_title": "Sigiriya | Sri Lanka Tourism",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-sigiriya-cp",
+        "similarity": 0.45959344747105635,
+        "source_url": "https://tourism.cp.gov.lk/en/sigiriya",
+        "source_reference": "Official Central Province Tourism Sigiriya destination page",
+        "source_name": "Central Province Tourism Department",
+        "source_title": "Sigiriya | Central Province Tourism Department",
+        "named_source_match": false
+      },
+      {
+        "evidence_id": "ev-nasa-ch3",
+        "similarity": 0.4405306279659271,
+        "source_url": "https://science.nasa.gov/mission/chandrayaan-3/",
+        "source_reference": "Official NASA Science Chandrayaan-3 mission page",
+        "source_name": "NASA Science",
+        "source_title": "Chandrayaan-3",
+        "named_source_match": false
+      }
+    ]
+  },
+  "old_metrics_k5": {
+    "k": 5,
+    "per_query": {
+      "lk-v1-001": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-002": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-003": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-004": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-005": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 0.7967075809905066
+      }
+    },
+    "aggregate_macro_mean": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 0.9593415161981014
+    }
+  },
+  "new_metrics_k5": {
+    "k": 5,
+    "per_query": {
+      "lk-v1-001": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-002": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-003": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-004": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      },
+      "lk-v1-005": {
+        "precision_at_k": 0.4,
+        "recall_at_k": 1.0,
+        "mrr_at_k": 1.0,
+        "ndcg_at_k": 1.0
+      }
+    },
+    "aggregate_macro_mean": {
+      "precision_at_k": 0.4,
+      "recall_at_k": 1.0,
+      "mrr_at_k": 1.0,
+      "ndcg_at_k": 1.0
+    }
+  },
+  "limitations": [
+    "The local final annotation CSV SHA-256 does not match the frozen manifest; the comparison therefore used only the 40 judgments embedded in the frozen manifest and did not alter the CSV or manifest.",
+    "Named-publisher alignment is a source-attribution preference, not claim entailment, source credibility, or a truth score.",
+    "The pilot corpus has eight evidence records and five queries; results do not establish general performance."
+  ]
+}
