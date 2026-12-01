@@ -14,7 +14,12 @@ from typing import Any
 from backend.rag.context_builder import EvidenceContextBuilder
 
 from .explanation import DEFAULT_SYSTEM_INSTRUCTION, generate_explanation
-from .output_validation import ABSTENTION_TEXT, ClaimAssessment, validate_generated_output
+from .output_validation import (
+    ABSTENTION_TEXT,
+    ClaimAssessment,
+    project_claims_to_verbatim_citations,
+    validate_generated_output,
+)
 from .provider import LLMConfigurationError, LLMProvider
 from .prompt_budget import PromptBudgetConfig, PromptTokenCount
 from .selection import get_llm_provider
@@ -45,8 +50,8 @@ def generate_grounded_explanation(
     provider: LLMProvider | None = None,
     context_builder: EvidenceContextBuilder | None = None,
     system_instruction: str = DEFAULT_SYSTEM_INSTRUCTION,
-    max_new_tokens: int = 512,
-    temperature: float = 0.2,
+    max_new_tokens: int = 256,
+    temperature: float = 0.0,
 ) -> GroundedGenerationResult:
     """Build retrieved evidence context, generate, and validate before return.
 
@@ -77,8 +82,11 @@ def generate_grounded_explanation(
         f"{system_instruction}\n\n"
         "Return only strict JSON of the form {\"claims\":[{\"claim\":string,"
         "\"citations\":[{\"evidence_id\":string,\"quote\":string}]}]}. "
-        "Use one atomic factual claim per item. Every citation quote must be copied "
-        "exactly from that evidence record. Use only evidence IDs in the supplied "
+        "Return exactly one concise claim when evidence answers the question, otherwise "
+        "return {\"claims\":[]}. Set the claim to exactly the same text as its quote; "
+        "do not paraphrase or add words. Copy the quote verbatim as a contiguous span "
+        "from that evidence record, preserving punctuation. "
+        "Use only evidence IDs in the supplied "
         "context. Do not output source URLs, source references, or support labels. "
         "Do not present AI-generated visual descriptions as verified facts."
     )
@@ -298,11 +306,44 @@ def generate_grounded_explanation(
         max_new_tokens=max_new_tokens,
         temperature=temperature,
     )
+    raw_output, projected_quote = project_claims_to_verbatim_citations(raw_output, context)
     validation = validate_generated_output(raw_output, context)
+    retry_warnings: list[str] = []
+    if (
+        validation.abstained
+        and validation.warnings
+        and validation.warnings[0].startswith("Generated output was rejected:")
+    ):
+        retry_warnings.append("The first structured response failed validation; one strict JSON retry was attempted.")
+        retry_instruction = (
+            validation_instruction
+            + "\n\nSTRICT FORMAT RETRY: Output exactly one valid JSON object with the required keys. "
+            "Do not use markdown fences, comments, trailing commas, or text before or after the JSON. "
+            "Every evidence_id and quote must be copied exactly from the supplied context."
+        )
+        retry_output = generate_explanation(
+            question,
+            evidence_context=context.formatted_context,
+            system_instruction=retry_instruction,
+            provider=selected_provider,
+            max_new_tokens=max_new_tokens,
+            temperature=temperature,
+        )
+        retry_output, retry_projected_quote = project_claims_to_verbatim_citations(retry_output, context)
+        projected_quote = projected_quote or retry_projected_quote
+        retry_validation = validate_generated_output(retry_output, context)
+        if not retry_validation.abstained or not retry_validation.warnings[0].startswith(
+            "Generated output was rejected:"
+        ):
+            validation = retry_validation
+        else:
+            validation = retry_validation
+    if projected_quote:
+        retry_warnings.append("Displayed claim uses the exact text of a verified cited evidence quote.")
     return GroundedGenerationResult(
         explanation=validation.explanation,
         evidence_ids=list(context.evidence_ids),
-        warnings=[*context.warnings, *budget_warnings, *validation.warnings],
+        warnings=[*context.warnings, *budget_warnings, *retry_warnings, *validation.warnings],
         claims=validation.claims,
         abstained=validation.abstained,
         prompt_tokens=prompt_count.tokens if prompt_count is not None else None,

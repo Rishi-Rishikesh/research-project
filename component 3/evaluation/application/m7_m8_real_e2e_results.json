@@ -1,0 +1,207 @@
+{
+  "model_expected": "Qwen/Qwen2.5-1.5B-Instruct",
+  "dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+  "content_id": "benchmark-v1-content-ev-monsoon-dcs",
+  "question_scope_threshold": 0.5,
+  "turns": [
+    {
+      "question": "When does the southwest monsoon occur?",
+      "http_status": 200,
+      "generation_status": "succeeded",
+      "answer": "The supplied evidence states: The DCS page lists four rainfall seasons: southwest monsoon, May–September; [ev-monsoon-dcs; supplied text].",
+      "warnings": [
+        "Displayed claim uses the exact text of a verified cited evidence quote."
+      ],
+      "evidence_ids": [
+        "ev-monsoon-dcs",
+        "ev-climate-plan",
+        "ev-nasa-ch3",
+        "ev-isro-ch3",
+        "ev-cbsl-recovery"
+      ],
+      "follow_up": false,
+      "turn_id": "40e64b26-65bc-48cb-8c0c-b67b705135cc",
+      "elapsed_seconds": 25.48,
+      "citation_status": 200,
+      "citation_evidence_ids": [
+        "ev-monsoon-dcs",
+        "ev-climate-plan",
+        "ev-nasa-ch3",
+        "ev-isro-ch3",
+        "ev-cbsl-recovery"
+      ]
+    },
+    {
+      "question": "What about the northeast monsoon?",
+      "http_status": 200,
+      "generation_status": "succeeded",
+      "answer": "The supplied evidence states: The DCS page lists four rainfall seasons: southwest monsoon, May–September; the following intermonsoon, October–November; northeast monsoon, December–February; and the following intermonsoon, March–April. [ev-monsoon-dcs; supplied text].",
+      "warnings": [
+        "Displayed claim uses the exact text of a verified cited evidence quote."
+      ],
+      "evidence_ids": [
+        "ev-monsoon-dcs",
+        "ev-climate-plan",
+        "ev-nasa-ch3",
+        "ev-cbsl-recovery",
+        "ev-isro-ch3"
+      ],
+      "follow_up": true,
+      "turn_id": "d66ce534-4172-4d79-b11b-3a791fe4b3c7",
+      "elapsed_seconds": 5.2,
+      "citation_status": 200,
+      "citation_evidence_ids": [
+        "ev-monsoon-dcs",
+        "ev-climate-plan",
+        "ev-nasa-ch3",
+        "ev-cbsl-recovery",
+        "ev-isro-ch3"
+      ]
+    },
+    {
+      "question": "What is the capital of Japan?",
+      "http_status": 200,
+      "generation_status": "abstained",
+      "answer": "I can't verify an answer from the supplied evidence.",
+      "warnings": [
+        "This question could not be matched to the selected post or retrieved evidence. Please rephrase it or ask about the post or one of its evidence records."
+      ],
+      "evidence_ids": [],
+      "follow_up": false,
+      "turn_id": "a083acba-fa89-4ac5-917c-a5b8ca71c183",
+      "elapsed_seconds": 0.17
+    },
+    {
+      "question": "lskjdflkj qowie zxcmv",
+      "http_status": 200,
+      "generation_status": "abstained",
+      "answer": "I can't verify an answer from the supplied evidence.",
+      "warnings": [
+        "This question could not be matched to the selected post or retrieved evidence. Please rephrase it or ask about the post or one of its evidence records."
+      ],
+      "evidence_ids": [],
+      "follow_up": false,
+      "turn_id": "76e6d8d7-c0c9-40a1-95a8-04af46e47c4b",
+      "elapsed_seconds": 0.13
+    }
+  ],
+  "create_status": 201,
+  "conversation_id": "c3857b27-262b-46f0-a9d8-90948689fcfa",
+  "history_status": 200,
+  "history_turn_count": 8,
+  "history": [
+    {
+      "turn_id": "3c86cc8c-8a01-491f-8074-2ca17b7e3b32",
+      "role": "user",
+      "generation_status": "not_applicable",
+      "warnings": []
+    },
+    {
+      "turn_id": "40e64b26-65bc-48cb-8c0c-b67b705135cc",
+      "role": "assistant",
+      "generation_status": "succeeded",
+      "warnings": [
+        "Displayed claim uses the exact text of a verified cited evidence quote."
+      ]
+    },
+    {
+      "turn_id": "7d372c6f-7d4e-4c7a-b371-bc27bc5d19e4",
+      "role": "user",
+      "generation_status": "not_applicable",
+      "warnings": []
+    },
+    {
+      "turn_id": "d66ce534-4172-4d79-b11b-3a791fe4b3c7",
+      "role": "assistant",
+      "generation_status": "succeeded",
+      "warnings": [
+        "Displayed claim uses the exact text of a verified cited evidence quote."
+      ]
+    },
+    {
+      "turn_id": "4d52290b-4b9e-4304-a202-be214b42f971",
+      "role": "user",
+      "generation_status": "not_applicable",
+      "warnings": []
+    },
+    {
+      "turn_id": "a083acba-fa89-4ac5-917c-a5b8ca71c183",
+      "role": "assistant",
+      "generation_status": "abstained",
+      "warnings": [
+        "This question could not be matched to the selected post or retrieved evidence. Please rephrase it or ask about the post or one of its evidence records."
+      ]
+    },
+    {
+      "turn_id": "0fdc8040-fe48-4d02-933b-63abf2608f5d",
+      "role": "user",
+      "generation_status": "not_applicable",
+      "warnings": []
+    },
+    {
+      "turn_id": "76e6d8d7-c0c9-40a1-95a8-04af46e47c4b",
+      "role": "assistant",
+      "generation_status": "abstained",
+      "warnings": [
+        "This question could not be matched to the selected post or retrieved evidence. Please rephrase it or ask about the post or one of its evidence records."
+      ]
+    }
+  ],
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "device": "cuda",
+  "model_loaded": true,
+  "provider_logs": [
+    "hf_generation_completed model=Qwen/Qwen2.5-1.5B-Instruct device=cuda input_tokens=5397 output_tokens=81 elapsed_seconds=4.81 gpu_memory={allocated_mb=3364.1,reserved_mb=4114.0,peak_allocated_mb=3856.5,free_mb=2841.0,total_mb=8150.6}",
+    "hf_generation_completed model=Qwen/Qwen2.5-1.5B-Instruct device=cuda input_tokens=5460 output_tokens=110 elapsed_seconds=4.94 gpu_memory={allocated_mb=3364.1,reserved_mb=4114.0,peak_allocated_mb=3863.5,free_mb=2841.0,total_mb=8150.6}"
+  ],
+  "elapsed_seconds_total": 31.34,
+  "bge_scope_probe_scores": {
+    "When does the southwest monsoon occur?": 0.7078,
+    "What about the northeast monsoon?": 0.6356,
+    "What is the capital of Japan?": 0.4639,
+    "lskjdflkj qowie zxcmv": 0.444
+  },
+  "direct_minimal_generation_probe": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "device": "cuda",
+    "prompt_tokens": 505,
+    "elapsed_seconds": 21.15,
+    "result": "abstained",
+    "reason": "The first and one strict retry both returned malformed JSON; validation rejected them."
+  },
+  "backend_regression": {
+    "command": ".venv/Scripts/python.exe -m pytest -q",
+    "result": "420 passed, 2 skipped, 1 failed",
+    "failure": "Frozen retrieval benchmark manifest hash does not match the working annotation CSV. Benchmark files were left unchanged."
+  },
+  "frontend_tests": {
+    "command": "npm test",
+    "result": "31 passed, 1 skipped"
+  },
+  "frontend_build": {
+    "command": "npm run build",
+    "result": "passed (Vite production build)"
+  },
+  "analysis_endpoint_test": {
+    "http_status": 200,
+    "analysis_id": "2e69bfc2-f72f-4518-b848-950c5c5e8112",
+    "api_status": null,
+    "persisted": true,
+    "persisted_status": "abstained",
+    "persisted_content_id": "benchmark-v1-content-ev-monsoon-dcs",
+    "persisted_dataset_id": "sri-lanka-india-retrieval-evaluation-v1",
+    "evidence_ids": [
+      "ev-monsoon-dcs",
+      "ev-climate-plan",
+      "ev-nasa-ch3",
+      "ev-isro-ch3",
+      "truthlens-semantic-demo-v1-evidence-1"
+    ],
+    "warning_count": 4,
+    "elapsed_seconds": 25.11,
+    "provider_logs": [
+      "hf_generation_completed model=Qwen/Qwen2.5-1.5B-Instruct device=cuda input_tokens=4428 output_tokens=58 elapsed_seconds=3.31 gpu_memory={allocated_mb=3364.1,reserved_mb=4018.0,peak_allocated_mb=3769.9,free_mb=2937.0,total_mb=8150.6}",
+      "hf_generation_completed model=Qwen/Qwen2.5-1.5B-Instruct device=cuda input_tokens=4478 output_tokens=58 elapsed_seconds=2.69 gpu_memory={allocated_mb=3364.1,reserved_mb=4252.0,peak_allocated_mb=3772.6,free_mb=2703.0,total_mb=8150.6}"
+    ]
+  }
+}
