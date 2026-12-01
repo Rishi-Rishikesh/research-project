@@ -44,6 +44,21 @@ def test_exact_original_text_match_is_textually_supported():
     assert not result.abstained
 
 
+def test_json_markdown_fence_is_parsed_but_claim_and_quote_validation_remains_strict():
+    payload = output(claim("The event happened Monday."))
+    accepted = validate_generated_output(
+        f"```json\n{payload}\n```", context(record("ev-1", "The event happened Monday."))
+    )
+    rejected = validate_generated_output(
+        f"```json\n{output(claim('The event happened Monday.', quote='It happened Tuesday.'))}\n```",
+        context(record("ev-1", "The event happened Monday.")),
+    )
+
+    assert accepted.abstained is False
+    assert rejected.abstained is True
+    assert rejected.claims[0].support_status == "unsupported"
+
+
 def test_quote_must_exist_and_claim_must_be_literal_text_match():
     supplied = context(record("ev-1", "The event happened Monday."))
     mismatched_quote = validate_generated_output(

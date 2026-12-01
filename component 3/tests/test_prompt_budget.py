@@ -166,6 +166,26 @@ def test_provider_budget_configuration_uses_explicit_environment_values(monkeypa
     )
 
 
+def test_default_qwen_uses_verified_config_window_and_strict_budgeting(monkeypatch):
+    for name in (
+        "TRUTHLENS_HF_CONTEXT_WINDOW_TOKENS",
+        "TRUTHLENS_HF_CONTEXT_WINDOW_VERIFIED",
+        "TRUTHLENS_LLM_SAFETY_MARGIN_TOKENS",
+        "TRUTHLENS_LLM_STRICT_BUDGETING",
+    ):
+        monkeypatch.delenv(name, raising=False)
+
+    provider = HuggingFaceProvider()
+
+    assert provider.model_name == "Qwen/Qwen2.5-1.5B-Instruct"
+    assert provider.prompt_budget_config == PromptBudgetConfig(
+        context_window_tokens=32768,
+        context_window_verified=True,
+        safety_margin_tokens=512,
+        strict=True,
+    )
+
+
 def test_huggingface_count_and_generation_use_the_same_chat_template():
     tokenizer = FakeTokenizer()
     model = FakeModel()

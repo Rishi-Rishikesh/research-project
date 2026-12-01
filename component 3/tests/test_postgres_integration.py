@@ -13,7 +13,7 @@ from backend.chatbot.citations import CitationResolutionService
 from backend.chatbot.service import ConversationService
 from backend.database.conversation_repository import SQLAlchemyConversationStore
 from backend.database.connection import make_engine
-from backend.database.models import Base, ChatTurnModel, ConversationModel
+from backend.database.models import AnalysisModel, Base, ChatTurnModel, ConversationModel
 from backend.database.repository import TruthLensRepository
 from backend.embeddings.embedder import BGEEmbedder
 from backend.processors.text_ingestion import TextIngestionService
@@ -348,7 +348,7 @@ def test_postgres_text_ingestion_is_semantically_retrievable():
 def test_postgres_conversation_citation_snapshot_round_trip():
     """Resolve historical citation data from PostgreSQL turn snapshots."""
     engine = make_engine(URL)
-    conversation_tables = [ConversationModel.__table__, ChatTurnModel.__table__]
+    conversation_tables = [AnalysisModel.__table__, ConversationModel.__table__, ChatTurnModel.__table__]
     created_tables = []
     try:
         existing_tables = set(inspect(engine).get_table_names())

@@ -1,5 +1,6 @@
 import pytest
 import torch
+from types import SimpleNamespace
 
 from backend.llm import (
     APIProvider,
@@ -86,6 +87,22 @@ def test_huggingface_mocked_generation_receives_question_system_and_evidence():
     assert "Evidence: a person holds a sign." in tokenizer.messages[1]["content"]
     assert model.kwargs["max_new_tokens"] == 20
     assert model.kwargs["do_sample"] is False
+
+
+def test_huggingface_generation_accepts_batch_encoding_chat_template_result():
+    class BatchEncodingTokenizer(FakeTokenizer):
+        def apply_chat_template(self, messages, **kwargs):
+            self.messages = messages
+            return SimpleNamespace(input_ids=torch.tensor([[1, 2]]))
+
+    model, tokenizer = FakeModel(), BatchEncodingTokenizer()
+    provider = HuggingFaceProvider(
+        model_name="mock/small", device="cpu", model=model, tokenizer=tokenizer
+    )
+    assert provider.generate(
+        "What happened?", system_instruction="Use evidence.",
+        evidence_context="The event happened Tuesday.", max_new_tokens=20, temperature=0,
+    ) == "grounded response"
 
 
 def test_huggingface_generation_errors_are_safe():

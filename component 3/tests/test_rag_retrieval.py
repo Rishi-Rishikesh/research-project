@@ -189,6 +189,51 @@ def test_deduplication_remains_disabled_by_default(monkeypatch):
     assert all("duplicate_lineage" not in row for row in results)
 
 
+def test_named_source_priority_uses_nested_attribution_and_overfetches(monkeypatch):
+    rows = [
+        {"evidence_id": "vector-first", "extracted_content": "similar wording", "metadata": {"source": {"name": "Other Publisher"}}, "similarity": 0.9},
+        {"evidence_id": "named-source", "extracted_content": "supporting passage", "metadata": {"source": {"name": "Department of Census and Statistics, Sri Lanka", "url": "https://stats.gov.lk/story"}}, "similarity": 0.6},
+    ]
+    _, repo, _, _ = patch_retrieval(monkeypatch, rows=rows)
+
+    result = retrieval.retrieve_evidence(
+        "According to the Department of Census and Statistics, what changed?",
+        top_k=1, prioritize_named_sources=True,
+    )
+
+    assert repo.call[1]["top_k"] == 3
+    assert [item["evidence_id"] for item in result] == ["named-source"]
+    assert result[0]["similarity"] == 0.6
+    assert result[0]["named_source_match"] is True
+
+
+def test_named_source_priority_leaves_unmatched_query_order_stable(monkeypatch):
+    rows = [
+        {"evidence_id": "first", "extracted_content": "A", "metadata": {}},
+        {"evidence_id": "second", "extracted_content": "B", "metadata": {"source": {"name": "Census Department"}}},
+    ]
+    patch_retrieval(monkeypatch, rows=rows)
+
+    result = retrieval.retrieve_evidence("How many people were counted?", prioritize_named_sources=True)
+
+    assert [item["evidence_id"] for item in result] == ["first", "second"]
+    assert [item["named_source_match"] for item in result] == [False, False]
+
+
+def test_duplicate_filter_uses_wider_candidates_then_returns_requested_count(monkeypatch):
+    rows = [
+        {"evidence_id": "duplicate-a", "extracted_content": "same", "content_id": "c1", "dataset_id": "d1", "modality": "text", "evidence_type": "text", "source_url": "https://x.test/a", "metadata": {"chunk_index": 0}},
+        {"evidence_id": "duplicate-b", "extracted_content": "same", "content_id": "c1", "dataset_id": "d1", "modality": "text", "evidence_type": "text", "source_url": "https://x.test/a", "metadata": {"chunk_index": 0}},
+        {"evidence_id": "unique", "extracted_content": "different", "content_id": "c2", "dataset_id": "d1", "modality": "text", "evidence_type": "text", "source_url": "https://x.test/b", "metadata": {"chunk_index": 0}},
+    ]
+    _, repo, _, _ = patch_retrieval(monkeypatch, rows=rows)
+
+    result = retrieval.retrieve_evidence("same", top_k=2, deduplicate=True)
+
+    assert repo.call[1]["top_k"] == 6
+    assert [item["evidence_id"] for item in result] == ["duplicate-a", "unique"]
+
+
 @pytest.mark.parametrize("modality", ["text", "image"])
 def test_explicit_modality_filters_are_forwarded(monkeypatch, modality):
     _, repo, _, _ = patch_retrieval(monkeypatch)
@@ -344,7 +389,7 @@ def test_main_text_input_and_question_use_only_text_query(monkeypatch):
     import main
 
     captured = []
-    monkeypatch.setattr(main, "retrieve_evidence", lambda *, query: captured.append(query) or [])
+    monkeypatch.setattr(main, "retrieve_evidence", lambda **kwargs: captured.append(kwargs["query"]) or [])
     item = C3Input(
         content_id="text-1", input_source="dataset", modality="text", content="A claim."
     )
@@ -359,7 +404,7 @@ def test_image_only_main_input_requires_question_and_never_uses_media_path(monke
     import main
 
     captured = []
-    monkeypatch.setattr(main, "retrieve_evidence", lambda *, query: captured.append(query) or [])
+    monkeypatch.setattr(main, "retrieve_evidence", lambda **kwargs: captured.append(kwargs["query"]) or [])
     item = C3Input(
         content_id="image-1", input_source="url", modality="image", media_path="C:/private/photo.png"
     )
@@ -394,9 +439,9 @@ def test_main_can_opt_into_reranking_without_changing_default_call(monkeypatch):
     )
 
     assert calls == [
-        {"query": "A claim."},
-        {"query": "A claim.", "rerank": True},
-        {"query": "A claim.", "rerank": True, "deduplicate": True},
+        {"query": "A claim.", "deduplicate": True, "prioritize_named_sources": True},
+        {"query": "A claim.", "rerank": True, "deduplicate": True, "prioritize_named_sources": True},
+        {"query": "A claim.", "rerank": True, "deduplicate": True, "prioritize_named_sources": True},
     ]
 
 
@@ -502,6 +547,7 @@ def test_run_c3_connects_retrieval_to_grounded_generation_without_label_leakage(
         "dataset_id": "dataset-1",
         "rerank": True,
         "deduplicate": True,
+        "prioritize_named_sources": True,
     }]
     assert provider.request["question"] == "What does the source state?"
     context = json.loads(provider.request["evidence_context"])
@@ -601,7 +647,7 @@ def test_run_c3_invalid_provider_output_abstains_and_provider_failure_propagates
 def test_run_c3_legacy_callback_contract_and_result_fields_are_preserved(monkeypatch):
     import main
 
-    monkeypatch.setattr(main, "retrieve_evidence", lambda *, query: [])
+    monkeypatch.setattr(main, "retrieve_evidence", lambda **kwargs: [])
     item = C3Input(
         content_id="c2-1", input_source="c1_c2", content="Claim.",
         prediction="Real", credibility_score=0.75,

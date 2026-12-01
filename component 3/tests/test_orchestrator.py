@@ -51,7 +51,10 @@ def test_initial_question_in_new_conversation(service):
     result = orchestrator.ask(convo.conversation_id, "What does the report say?")
 
     assert result["follow_up"] is False
-    assert calls == [{"query": "What does the report say?", "top_k": 5, "dataset_id": "ds-1"}]
+    assert calls == [{
+        "query": "What does the report say?", "top_k": 5, "dataset_id": "ds-1",
+        "deduplicate": True, "prioritize_named_sources": True,
+    }]
     assert [t.role for t in service.get_history(convo.conversation_id).turns] == ["user", "assistant"]
 
 

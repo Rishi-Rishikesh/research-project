@@ -58,6 +58,8 @@ def test_builds_single_text_record_and_preserves_retrieval_fields():
         "content_id": "content-1",
         "source_url": "https://example.test/article",
         "source_reference": "article-17",
+        "source_name": None,
+        "source_title": None,
         "media_path": None,
         "media_id": None,
         "frame_id": None,
@@ -213,6 +215,25 @@ def test_source_attribution_uses_existing_metadata_fallbacks():
     assert record.media_id == "media-2"
     assert record.timestamp == 3.5
     assert record.source_attribution["source_url"] == "https://fallback.test/source"
+
+
+def test_nested_source_metadata_is_normalized_without_losing_raw_provenance():
+    metadata = {"source": {
+        "name": "Department of Census and Statistics",
+        "title": "Monthly bulletin",
+        "url": "https://stats.test/bulletin",
+        "document_reference": "DCS-2026-11",
+    }}
+    result = EvidenceContextBuilder().build([evidence(metadata=metadata)])
+
+    record = result.included_records[0]
+    assert record.source_url == "https://stats.test/bulletin"
+    assert record.source_reference == "DCS-2026-11"
+    assert record.source_attribution["source_name"] == "Department of Census and Statistics"
+    assert record.source_attribution["source_title"] == "Monthly bulletin"
+    assert record.metadata == metadata
+    serialized = json.loads(result.formatted_context)["records"][0]
+    assert serialized["source_attribution"] == record.source_attribution
 
 
 def test_missing_processing_status_remains_missing():

@@ -74,6 +74,30 @@ def test_resolves_structured_citation_from_turn_snapshot_without_inventing_field
     assert optional.source_url is None
 
 
+def test_resolves_nested_publisher_reference_and_url_from_snapshot_metadata():
+    service = ConversationService(InMemoryConversationStore())
+    conversation = service.create_conversation(dataset_id="ds-1")
+    record = snapshot("nested", dataset_id="ds-1")
+    record.pop("source_name")
+    record.pop("source_reference")
+    record.pop("source_url")
+    record["metadata"] = {"source": {
+        "name": "Department of Census and Statistics",
+        "title": "Monthly bulletin",
+        "url": "https://stats.test/bulletin",
+        "document_reference": "DCS-2026-11",
+    }}
+    turn = add_answer(service, conversation.conversation_id, [record])
+
+    citation = CitationResolutionService(service).resolve(
+        conversation.conversation_id, turn.turn_id
+    ).citations[0]
+
+    assert citation.source_name == "Department of Census and Statistics"
+    assert citation.source_identifier == "DCS-2026-11"
+    assert citation.source_url == "https://stats.test/bulletin"
+
+
 def test_new_answers_and_live_evidence_updates_do_not_change_historical_snapshot():
     service = ConversationService(InMemoryConversationStore())
     conversation = service.create_conversation(dataset_id="ds-1")
