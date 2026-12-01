@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from collections.abc import Mapping
 from typing import Any, Literal
 
 import numpy as np
@@ -14,6 +16,47 @@ from backend.rag.reranker import EvidenceScorer, rerank_evidence
 
 
 ModalityFilter = Literal["text", "image"] | None
+_SOURCE_WORDS = re.compile(r"[\w]+", re.UNICODE)
+_SOURCE_STOP_WORDS = {"a", "an", "and", "of", "the", "for", "in", "on", "at", "official", "site"}
+
+
+def _requested_source_match(query: str, record: dict[str, Any]) -> bool:
+    """Match an explicitly named publisher using source attribution fields only."""
+    metadata = record.get("metadata")
+    metadata = metadata if isinstance(metadata, Mapping) else {}
+    nested_source = metadata.get("source")
+    nested_source = nested_source if isinstance(nested_source, Mapping) else {}
+    names = (
+        record.get("source_name"),
+        metadata.get("source_name"),
+        metadata.get("publisher"),
+        nested_source.get("name"),
+    )
+    query_words = {word.casefold() for word in _SOURCE_WORDS.findall(query)}
+    for value in names:
+        if not isinstance(value, str) or not value.strip():
+            continue
+        # Titles may append a descriptor or country after the actual publisher.
+        name = re.split(r"[,(]", value.strip(), maxsplit=1)[0]
+        words = {word.casefold() for word in _SOURCE_WORDS.findall(name)} - _SOURCE_STOP_WORDS
+        if len(words) >= 2 and words.issubset(query_words):
+            return True
+    return False
+
+
+def prioritize_named_source_evidence(
+    query: str, records: list[dict[str, Any]]
+) -> list[dict[str, Any]]:
+    """Stable-prioritize evidence from a publisher explicitly named by the query.
+
+    This signal records publisher attribution alignment; it is not a relevance,
+    credibility, or truth score. Vector similarity remains unchanged.
+    """
+    annotated = [
+        {**record, "named_source_match": _requested_source_match(query, record)}
+        for record in records
+    ]
+    return sorted(annotated, key=lambda record: not record["named_source_match"])
 
 
 class QueryEmbeddingError(RuntimeError):
@@ -34,6 +77,7 @@ def retrieve_evidence(
     rerank: bool = False,
     scorer: EvidenceScorer | None = None,
     deduplicate: bool = False,
+    prioritize_named_sources: bool = False,
 ) -> list[dict[str, Any]]:
     """Retrieve semantically similar evidence for a nonempty textual query.
 
@@ -48,6 +92,8 @@ def retrieve_evidence(
     dependency-free BM25 scorer reorders the retrieved candidates and adds a
     separate ``reranking_score`` while retaining vector similarity.
     Exact duplicate removal is also opt-in and runs after optional reranking.
+    Explicit publisher alignment is an opt-in stable preference; it is never
+    interpreted as verification of the evidence or its claim.
     """
     if not isinstance(query, str) or not query.strip():
         raise ValueError("query must be a non-empty textual query")
@@ -61,6 +107,8 @@ def retrieve_evidence(
         raise TypeError("rerank must be a bool")
     if not isinstance(deduplicate, bool):
         raise TypeError("deduplicate must be a bool")
+    if not isinstance(prioritize_named_sources, bool):
+        raise TypeError("prioritize_named_sources must be a bool")
 
     try:
         selected_embedder = (
@@ -83,7 +131,9 @@ def retrieve_evidence(
         factory = make_session_factory(engine)
         with factory() as session:
             search_options = {
-                "top_k": top_k,
+                # A wider candidate pool gives the optional ranking and
+                # duplicate filters enough records to reorder/fill top-k.
+                "top_k": min(top_k * 3, 300) if deduplicate or prioritize_named_sources else top_k,
                 "modality": modality,
                 "model_name": selected_embedder.model_name,
                 "include_provenance": True,
@@ -94,9 +144,11 @@ def retrieve_evidence(
             results = TruthLensRepository(session).semantic_search(vector, **search_options)
             if rerank:
                 results = rerank_evidence(query, results, scorer=scorer)
+            if prioritize_named_sources:
+                results = prioritize_named_source_evidence(query, results)
             if deduplicate:
                 results = deduplicate_evidence(results)
-            return results
+            return results[:top_k]
     except Exception as exc:
         raise EvidenceRetrievalError(f"could not retrieve evidence from the database: {exc}") from exc
     finally:

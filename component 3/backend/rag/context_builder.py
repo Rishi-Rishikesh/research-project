@@ -240,14 +240,31 @@ class EvidenceContextBuilder:
         evidence_type = cls._optional_string(record, "evidence_type")
         modality = cls._optional_string(record, "modality")
         metadata_source = metadata.get("source")
+        metadata_source = metadata_source if isinstance(metadata_source, Mapping) else {}
         source_url = cls._optional_string(record, "source_url")
         if source_url is None:
             source_url = cls._optional_string(metadata, "source_url")
+        if source_url is None:
+            source_url = cls._optional_string(metadata_source, "url")
         source_reference = cls._optional_string(record, "source_reference")
         if source_reference is None:
             source_reference = cls._optional_string(metadata, "source_reference")
         if source_reference is None:
+            source_reference = cls._optional_string(metadata_source, "document_reference")
+        if source_reference is None:
             source_reference = cls._optional_string(metadata, "source")
+        source_name = (
+            cls._optional_string(record, "source_name")
+            or cls._optional_string(metadata, "source_name")
+            or cls._optional_string(metadata, "publisher")
+            or cls._optional_string(metadata_source, "name")
+        )
+        source_title = (
+            cls._optional_string(record, "source_title")
+            or cls._optional_string(metadata, "source_title")
+            or cls._optional_string(metadata, "title")
+            or cls._optional_string(metadata_source, "title")
+        )
 
         media_path = cls._optional_string(record, "media_path")
         if media_path is None:
@@ -306,6 +323,8 @@ class EvidenceContextBuilder:
             "content_id": content_id,
             "source_url": source_url,
             "source_reference": source_reference,
+            "source_name": source_name,
+            "source_title": source_title,
             "media_path": media_path,
             "media_id": media_id,
             "frame_id": frame_id,

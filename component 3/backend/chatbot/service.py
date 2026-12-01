@@ -40,13 +40,17 @@ class ConversationService:
             raise TypeError("access_policy must be callable or None")
         self.access_policy = access_policy
 
-    def create_conversation(self, *, dataset_id: str | None = None) -> Conversation:
+    def create_conversation(
+        self, *, dataset_id: str | None = None, content_id: str | None = None, analysis_id: str | None = None
+    ) -> Conversation:
         now = datetime.now(timezone.utc)
         conversation = Conversation(
             conversation_id=str(uuid.uuid4()),
             created_at=now,
             updated_at=now,
             dataset_id=dataset_id,
+            content_id=content_id,
+            analysis_id=analysis_id,
             status="active",
         )
         return self.store.create_conversation(conversation)
@@ -81,6 +85,7 @@ class ConversationService:
         evidence_ids: Sequence[str] = (),
         evidence_snapshot: Sequence[Mapping[str, Any]] = (),
         generation_status: Literal["pending", "succeeded", "abstained", "failed"] = "succeeded",
+        warnings: Sequence[str] = (),
     ) -> ChatTurn:
         self._require_active(conversation_id)
         if isinstance(evidence_ids, (str, bytes)) or not isinstance(evidence_ids, Sequence):
@@ -100,6 +105,7 @@ class ConversationService:
                 evidence_ids=list(evidence_ids),
                 evidence_snapshot=[dict(record) for record in evidence_snapshot],
                 generation_status=generation_status,
+                warnings=list(warnings),
             )
         )
 
@@ -139,6 +145,7 @@ class ConversationService:
             evidence_ids=result.evidence_ids,
             evidence_snapshot=snapshots,
             generation_status="abstained" if result.abstained else "succeeded",
+            warnings=result.warnings,
         )
 
     def replace_failed_grounded_response(
@@ -175,6 +182,7 @@ class ConversationService:
             evidence_ids=list(result.evidence_ids),
             evidence_snapshot=snapshots,
             generation_status="abstained" if result.abstained else "succeeded",
+            warnings=list(result.warnings),
         )
         self._require_active(failed_turn.conversation_id)
         return self.store.replace_failed_turn(replacement)

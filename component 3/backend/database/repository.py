@@ -4,7 +4,7 @@ from collections.abc import Mapping, Sequence
 from typing import Any
 
 import numpy as np
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from backend.embeddings.embedder import DEFAULT_EMBEDDING_MODEL
@@ -73,6 +73,46 @@ class TruthLensRepository:
 
     def get_dataset(self, dataset_id: str):
         return self.session.get(Dataset, dataset_id)
+
+    def list_datasets(self) -> list[dict[str, Any]]:
+        """Return registered datasets with actual content counts."""
+        rows = self.session.execute(
+            select(Dataset, func.count(ContentRecord.content_id))
+            .outerjoin(ContentRecord, ContentRecord.dataset_id == Dataset.dataset_id)
+            .group_by(Dataset.dataset_id)
+            .order_by(Dataset.created_at.desc(), Dataset.dataset_id)
+        ).all()
+        return [
+            {
+                "dataset_id": dataset.dataset_id,
+                "name": dataset.name,
+                "provenance": dict(dataset.provenance or {}),
+                "created_at": dataset.created_at,
+                "content_count": int(count),
+            }
+            for dataset, count in rows
+        ]
+
+    def list_dataset_content(
+        self, dataset_id: str, *, limit: int = 100, offset: int = 0
+    ) -> tuple[list[ContentRecord], int]:
+        """Page through stored dataset posts in their original CSV row order."""
+        if not isinstance(limit, int) or isinstance(limit, bool) or not 1 <= limit <= 500:
+            raise ValueError("limit must be an integer from 1 to 500")
+        if not isinstance(offset, int) or isinstance(offset, bool) or offset < 0:
+            raise ValueError("offset must be a non-negative integer")
+        total = int(self.session.scalar(
+            select(func.count(ContentRecord.content_id)).where(
+                ContentRecord.dataset_id == dataset_id
+            )
+        ) or 0)
+        records = list(self.session.scalars(
+            select(ContentRecord)
+            .where(ContentRecord.dataset_id == dataset_id)
+            .order_by(ContentRecord.created_at, ContentRecord.content_id)
+        ).all())
+        records.sort(key=lambda item: (int((item.metadata_json or {}).get("csv_row", 0)), item.content_id))
+        return records[offset:offset + limit], total
 
     def get_content(self, content_id: str):
         return self.session.get(ContentRecord, content_id)

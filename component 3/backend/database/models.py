@@ -35,6 +35,31 @@ class Dataset(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
     content_records: Mapped[list["ContentRecord"]] = relationship(back_populates="dataset")
     conversations: Mapped[list["ConversationModel"]] = relationship(back_populates="dataset")
+    analyses: Mapped[list["AnalysisModel"]] = relationship(back_populates="dataset")
+
+
+class AnalysisModel(Base):
+    """Persisted C3 analysis result and the evidence snapshot it used."""
+
+    __tablename__ = "analysis_records"
+    __table_args__ = (
+        CheckConstraint("status IN ('succeeded', 'abstained', 'failed')", name="ck_analysis_records_status"),
+    )
+
+    analysis_id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    content_id: Mapped[str] = mapped_column(ForeignKey("content_records.content_id"), nullable=False, index=True)
+    dataset_id: Mapped[str | None] = mapped_column(ForeignKey("datasets.dataset_id"), index=True)
+    question: Mapped[str | None] = mapped_column(Text)
+    explanation: Mapped[str | None] = mapped_column(Text)
+    evidence_ids: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    evidence_snapshot: Mapped[list[dict[str, Any]]] = mapped_column(JSON, nullable=False, default=list)
+    ground_truth_label: Mapped[str | None] = mapped_column(String(128))
+    status: Mapped[str] = mapped_column(String(16), nullable=False)
+    warnings: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    dataset: Mapped[Dataset | None] = relationship(back_populates="analyses")
+    content: Mapped["ContentRecord"] = relationship()
+    conversations: Mapped[list["ConversationModel"]] = relationship(back_populates="analysis")
 
 
 class ConversationModel(Base):
@@ -55,9 +80,12 @@ class ConversationModel(Base):
     dataset_id: Mapped[str | None] = mapped_column(
         ForeignKey("datasets.dataset_id"), index=True
     )
+    content_id: Mapped[str | None] = mapped_column(ForeignKey("content_records.content_id"), index=True)
+    analysis_id: Mapped[str | None] = mapped_column(ForeignKey("analysis_records.analysis_id"), index=True)
     status: Mapped[str] = mapped_column(String(16), nullable=False, default="active")
 
     dataset: Mapped[Dataset | None] = relationship(back_populates="conversations")
+    analysis: Mapped[AnalysisModel | None] = relationship(back_populates="conversations")
     turns: Mapped[list["ChatTurnModel"]] = relationship(
         back_populates="conversation", cascade="all, delete-orphan", passive_deletes=True
     )
@@ -93,6 +121,7 @@ class ChatTurnModel(Base):
         JSON, nullable=False, default=list
     )
     generation_status: Mapped[str] = mapped_column(String(24), nullable=False)
+    warnings: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
 
     conversation: Mapped[ConversationModel] = relationship(back_populates="turns")
 
@@ -115,6 +144,7 @@ class UserFeedbackModel(Base):
     assistant_turn_id: Mapped[str | None] = mapped_column(
         ForeignKey("chat_turns.turn_id", ondelete="SET NULL"), index=True
     )
+    analysis_id: Mapped[str | None] = mapped_column(ForeignKey("analysis_records.analysis_id", ondelete="SET NULL"), index=True)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )

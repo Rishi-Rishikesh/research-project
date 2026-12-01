@@ -126,6 +126,8 @@ class CitationResolutionService:
     ) -> ResolvedCitation:
         metadata = snapshot.get("metadata")
         metadata = metadata if isinstance(metadata, Mapping) else {}
+        nested_source = metadata.get("source")
+        nested_source = nested_source if isinstance(nested_source, Mapping) else {}
         source_identifier = cls._string(snapshot.get("source_identifier")) or cls._string(
             snapshot.get("source_reference")
         )
@@ -135,11 +137,17 @@ class CitationResolutionService:
             )
         if source_identifier is None:
             source_identifier = cls._string(metadata.get("source"))
-        source_name = cls._string(snapshot.get("source_name")) or cls._string(
-            metadata.get("source_name")
+        source_identifier = source_identifier or cls._string(nested_source.get("document_reference"))
+        source_name = (
+            cls._string(snapshot.get("source_name"))
+            or cls._string(metadata.get("source_name"))
+            or cls._string(metadata.get("publisher"))
+            or cls._string(nested_source.get("name"))
         )
-        source_url = cls._string(snapshot.get("source_url")) or cls._string(
-            metadata.get("source_url")
+        source_url = (
+            cls._string(snapshot.get("source_url"))
+            or cls._string(metadata.get("source_url"))
+            or cls._string(nested_source.get("url"))
         )
         extraction_method = cls._string(snapshot.get("extraction_method")) or cls._string(
             metadata.get("extraction_method")

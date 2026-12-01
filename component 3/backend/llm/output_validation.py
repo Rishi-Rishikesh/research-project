@@ -46,10 +46,24 @@ class MalformedGenerationOutput(ValueError):
 
 _URL_PATTERN = re.compile(r"(?:https?://|www\.)\S+", re.IGNORECASE)
 _SOURCE_WORD_PATTERN = re.compile(r"\b(?:source|reference)\b", re.IGNORECASE)
+_JSON_CODE_FENCE = re.compile(r"\A\s*```(?:json)?\s*(.*?)\s*```\s*\Z", re.IGNORECASE | re.DOTALL)
+_WORD_PATTERN = re.compile(r"\b[a-z0-9]{3,}\b", re.IGNORECASE)
+_NON_CONTENT_WORDS = {
+    "about", "after", "all", "also", "and", "are", "because", "been", "before",
+    "being", "between", "but", "can", "could", "did", "does", "during", "each",
+    "from", "had", "has", "have", "into", "its", "may", "more", "most", "not",
+    "occur", "occurs", "only", "other", "over", "says", "should", "some", "such",
+    "than", "that", "the", "their", "them", "there", "these", "they", "this", "those",
+    "through", "under", "was", "were", "when", "where", "which", "while", "will", "with",
+}
 
 
 def _normalize_text(value: str) -> str:
     return " ".join(value.casefold().split())
+
+
+def _substantive_terms(value: str) -> set[str]:
+    return {word.casefold() for word in _WORD_PATTERN.findall(value)} - _NON_CONTENT_WORDS
 
 
 def _strict_object(value: object, required: set[str], location: str) -> dict:
@@ -72,8 +86,12 @@ def _reject_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]
 def _parse_output(raw_output: str) -> list[tuple[str, list[tuple[str, str]]]]:
     if not isinstance(raw_output, str):
         raise MalformedGenerationOutput("Provider output must be a JSON string.")
+    candidate = raw_output.strip()
+    fenced = _JSON_CODE_FENCE.fullmatch(candidate)
+    if fenced is not None:
+        candidate = fenced.group(1).strip()
     try:
-        payload = json.loads(raw_output, object_pairs_hook=_reject_duplicate_keys)
+        payload = json.loads(candidate, object_pairs_hook=_reject_duplicate_keys)
     except MalformedGenerationOutput:
         raise
     except (json.JSONDecodeError, TypeError, RecursionError):
@@ -115,6 +133,68 @@ def _parse_output(raw_output: str) -> list[tuple[str, list[tuple[str, str]]]]:
             parsed_citations.append((evidence_id, quote))
         parsed.append((claim.strip(), parsed_citations))
     return parsed
+
+
+def project_claims_to_verbatim_citations(raw_output: str, evidence_context: EvidenceContext) -> tuple[str, bool]:
+    """Use a model-selected, verified source quote as the claim when needed.
+
+    Small instruction models may paraphrase the ``claim`` while still selecting
+    a valid exact quote. This projects the displayed claim to that exact quote;
+    it never repairs an ID or quote, and the normal validator still checks the
+    resulting response. AI-generated visual descriptions are not eligible.
+    """
+    try:
+        parsed = _parse_output(raw_output)
+    except MalformedGenerationOutput:
+        return raw_output, False
+
+    records_by_id = {record.evidence_id: record for record in evidence_context.included_records}
+    projected: list[dict[str, object]] = []
+    changed = False
+    for claim, citations in parsed:
+        candidate = claim
+        if not any(
+            evidence_id in records_by_id
+            and records_by_id[evidence_id].content_origin in {"original", "extracted"}
+            and _normalize_text(quote) in _normalize_text(records_by_id[evidence_id].content)
+            for evidence_id, quote in citations
+        ):
+            projected.append({
+                "claim": claim,
+                "citations": [
+                    {"evidence_id": evidence_id, "quote": quote}
+                    for evidence_id, quote in citations
+                ],
+            })
+            continue
+
+        if not any(
+            _normalize_text(claim) in _normalize_text(quote)
+            for _, quote in citations
+        ):
+            claim_terms = _substantive_terms(claim)
+            for evidence_id, quote in citations:
+                record = records_by_id.get(evidence_id)
+                shared_terms = claim_terms & _substantive_terms(quote)
+                if (
+                    record is not None
+                    and record.content_origin in {"original", "extracted"}
+                    and _normalize_text(quote) in _normalize_text(record.content)
+                    and len(shared_terms) >= 3
+                ):
+                    candidate = quote
+                    changed = True
+                    break
+        projected.append({
+            "claim": candidate,
+            "citations": [
+                {"evidence_id": evidence_id, "quote": quote}
+                for evidence_id, quote in citations
+            ],
+        })
+    if not changed:
+        return raw_output, False
+    return json.dumps({"claims": projected}, ensure_ascii=False), True
 
 
 def validate_generated_output(raw_output: str, evidence_context: EvidenceContext) -> OutputValidationResult:

@@ -28,6 +28,8 @@ class SQLAlchemyConversationStore:
             created_at=conversation.created_at,
             updated_at=conversation.updated_at,
             dataset_id=conversation.dataset_id,
+            content_id=conversation.content_id,
+            analysis_id=conversation.analysis_id,
             status=conversation.status,
         )
         self.session.add(row)
@@ -65,6 +67,7 @@ class SQLAlchemyConversationStore:
             evidence_ids=list(turn.evidence_ids),
             evidence_snapshot=[dict(item) for item in turn.evidence_snapshot],
             generation_status=turn.generation_status,
+            warnings=list(turn.warnings),
         )
         conversation.updated_at = datetime.now(timezone.utc)
         self.session.add(row)
@@ -109,6 +112,7 @@ class SQLAlchemyConversationStore:
         row.evidence_ids = list(turn.evidence_ids)
         row.evidence_snapshot = [dict(item) for item in turn.evidence_snapshot]
         row.generation_status = turn.generation_status
+        row.warnings = list(turn.warnings)
         conversation.updated_at = datetime.now(timezone.utc)
         self.session.flush()
         return self._turn_schema(row)
@@ -146,6 +150,8 @@ class SQLAlchemyConversationStore:
             created_at=row.created_at,
             updated_at=row.updated_at,
             dataset_id=row.dataset_id,
+            content_id=row.content_id,
+            analysis_id=row.analysis_id,
             status=row.status,
         )
 
@@ -161,4 +167,5 @@ class SQLAlchemyConversationStore:
             evidence_ids=list(row.evidence_ids or []),
             evidence_snapshot=[dict(item) for item in (row.evidence_snapshot or [])],
             generation_status=row.generation_status,
+            warnings=list(row.warnings or []),
         )

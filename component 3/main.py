@@ -49,9 +49,10 @@ def run_c3(
     *,
     explanation_generator: Callable[[dict[str, Any]], Any] | None = None,
     provider: LLMProvider | None = None,
-    max_new_tokens: int = 512,
+    max_new_tokens: int = 256,
     rerank: bool = False,
-    deduplicate: bool = False,
+    deduplicate: bool = True,
+    prioritize_named_sources: bool = True,
 ) -> dict[str, Any]:
     """Retrieve evidence and return a grounded or legacy-generated C3 result.
 
@@ -85,6 +86,8 @@ def run_c3(
         raise TypeError("rerank must be a bool")
     if not isinstance(deduplicate, bool):
         raise TypeError("deduplicate must be a bool")
+    if not isinstance(prioritize_named_sources, bool):
+        raise TypeError("prioritize_named_sources must be a bool")
     retrieval_options: dict[str, Any] = {}
     if c3_input.dataset_id is not None:
         retrieval_options["dataset_id"] = c3_input.dataset_id
@@ -92,6 +95,8 @@ def run_c3(
         retrieval_options["rerank"] = True
     if deduplicate:
         retrieval_options["deduplicate"] = True
+    if prioritize_named_sources:
+        retrieval_options["prioritize_named_sources"] = True
     evidence = retrieve_evidence(query=query, **retrieval_options)
 
     legacy_context = {

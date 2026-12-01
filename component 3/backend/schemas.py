@@ -37,9 +37,11 @@ class Conversation(BaseModel):
     created_at: datetime = Field(default_factory=_utc_now)
     updated_at: datetime = Field(default_factory=_utc_now)
     dataset_id: str | None = Field(default=None, min_length=1)
+    content_id: str | None = Field(default=None, min_length=1)
+    analysis_id: str | None = Field(default=None, min_length=1)
     status: ConversationStatus = "active"
 
-    @field_validator("conversation_id", "dataset_id")
+    @field_validator("conversation_id", "dataset_id", "content_id", "analysis_id")
     @classmethod
     def conversation_strings_must_not_be_blank(cls, value):
         if value is not None and not value.strip():
@@ -61,6 +63,7 @@ class ChatTurn(BaseModel):
     evidence_ids: list[str] = Field(default_factory=list)
     evidence_snapshot: list[dict[str, Any]] = Field(default_factory=list)
     generation_status: GenerationStatus
+    warnings: list[str] = Field(default_factory=list)
 
     @field_validator("turn_id", "conversation_id")
     @classmethod
